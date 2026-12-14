@@ -88,6 +88,19 @@ input[type=search],input[type=email],input[type=password]{padding:8px 10px;borde
 @media (prefers-color-scheme: dark){:root{--heat:#E0B43A}}
 #topAct{min-width:0;max-width:100%}#vw{display:flex;max-width:100%;overflow-x:auto}#vw button{white-space:nowrap;flex:none}
 #main>*,.an-grid>*,.row>*{min-width:0}.seg{max-width:100%;overflow-x:auto;flex-wrap:nowrap}.seg button{white-space:nowrap;flex:none}
+
+.at-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.at-stats{margin-top:1px}
+.at-chart{height:190px;gap:4px}
+.at-chart .col{position:relative}
+.at-chart .col .g{background:#8B93A7;border-radius:2px 2px 0 0}.at-chart .col .g+.e{border-radius:0}
+.at-chart .cv{font-size:.68rem;color:var(--muted);text-align:center;line-height:1.2;padding-bottom:2px;white-space:nowrap;overflow:hidden}
+.at-xl{display:flex;gap:4px;margin-top:6px;font-size:.68rem;color:var(--muted)}
+.at-xl span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:visible}
+.at-line{width:100%;height:150px;display:block}
+.at-line polyline{fill:none;stroke:var(--accent);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.at-line polygon{fill:var(--accent);opacity:.12}
+.at-kv{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--muted);margin-top:6px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Young+Serif&display=swap">
 <style id="bg-skin">
@@ -142,7 +155,7 @@ async function start(){
   const r=await sb.rpc("is_admin");
   if(!r.data){top.innerHTML=`<button class="btn" id="so">Sign out</button>`;document.getElementById("so").onclick=async()=>{await sb.auth.signOut();loginForm()};
     main.innerHTML=`<div class="card"><h2>This account isn't an admin</h2><p class="muted" style="margin-top:6px">Signed in as ${esc(data.session.user.email||"a guest")}. Run the "make yourself admin" line in supabase-setup.sql for your account, then reload.</p></div>`;return}
-  top.innerHTML=`<div class="seg" id="vw"><button data-v="students" aria-pressed="true">Overview</button><button data-v="analytics" aria-pressed="false">Analytics</button><button data-v="jobs" aria-pressed="false">Jobs</button><button data-v="papers" aria-pressed="false">Mock papers</button><button data-v="videos" aria-pressed="false">Videos</button><button data-v="checkers" aria-pressed="false">Checkers</button><button data-v="ts" aria-pressed="false">Test series</button></div><a class="btn" href="/">Open site</a><button class="btn" id="rf">Refresh</button><button class="btn" id="so">Sign out</button>`;
+  top.innerHTML=`<div class="seg" id="vw"><button data-v="students" aria-pressed="true">Overview</button><button data-v="alltime" aria-pressed="false">All time</button><button data-v="analytics" aria-pressed="false">Analytics</button><button data-v="jobs" aria-pressed="false">Jobs</button><button data-v="papers" aria-pressed="false">Mock papers</button><button data-v="videos" aria-pressed="false">Videos</button><button data-v="checkers" aria-pressed="false">Checkers</button><button data-v="ts" aria-pressed="false">Test series</button></div><a class="btn" href="/">Open site</a><button class="btn" id="rf">Refresh</button><button class="btn" id="so">Sign out</button>`;
   document.querySelectorAll("#vw [data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll("#vw [data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));load()});
   document.getElementById("rf").onclick=load;document.getElementById("so").onclick=async()=>{await sb.auth.signOut();loginForm()};
   load();
@@ -220,6 +233,7 @@ async function loadCheckers(){
 }
 async function load(){
   main.innerHTML=`<p class="muted">Loading…</p>`;
+  if(view==="alltime")return loadAllTime();
   if(view==="analytics")return loadAnalytics();
   if(view==="jobs")return loadJobs();
   if(view==="papers")return loadPapersA();
@@ -234,6 +248,93 @@ async function load(){
   ]);
   if(p.error||l.error){main.innerHTML=`<div class="card"><p class="msg">${esc((p.error||l.error).message)}</p></div>`;return}
   profiles=p.data||[];logins=l.data||[];usageRows=u.error?[]:(u.data||[]);paint();
+}
+
+/* ---------- All time: everything since day one ---------- */
+let atData=null,atG="week",atM="logins";
+const ACTX={"land.signup":"Sign-up clicks on the home page","land.signin":"Sign-in clicks on the home page","wa.join":"WhatsApp group clicks","share":"Shares","gate.plan":"Sign-up prompts on Plan","level.foundation":"Chose Foundation","level.inter":"Chose Intermediate","level.final":"Chose Final"};
+const SECX={analysis:"Paper analysis",notes:"Chapter notes",tests:"Test series"};
+const atD=k=>new Date(k+"T00:00:00");
+const atFmt=(k,o)=>atD(k).toLocaleDateString("en-GB",o||{day:"numeric",month:"short"});
+async function loadAllTime(){
+  const r=await sb.rpc("admin_alltime");
+  if(r.error||!r.data){main.innerHTML=`<div class="card"><h2>All-time numbers aren't available</h2><p class="msg" style="margin-top:8px">${esc(r.error?r.error.message:"No data returned")}</p></div>`;return}
+  atData=r.data;paintAllTime();
+}
+function atCsv(){const D=atData.daily,rows=[["Date (India)","Student logins","Visitor logins","Active students","Active visitors","New accounts","Student seconds on site","Visitor seconds on site"]].concat(D);
+  const b=new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="caprepx-all-time-"+D[D.length-1][0]+".csv";document.body.appendChild(a);a.click();a.remove()}
+function paintAllTime(){
+  const T=atData.totals,D=atData.daily||[],LV={foundation:"Foundation",inter:"Intermediate",final:"Final",none:"Not set"};
+  const sum=i=>D.reduce((a,x)=>a+(+x[i]||0),0);
+  const ls=sum(1),lv=sum(2),ts=sum(6),tv=sum(7),nDays=D.length;
+  const pct=(a,b)=>b?Math.round(a/b*100):0;
+  let busy=D[0]||["",0,0];D.forEach(x=>{if(x[1]+x[2]>busy[1]+busy[2])busy=x});
+  let busyS=D[0]||["",0,0,0];D.forEach(x=>{if(x[3]>busyS[3])busyS=x});
+  // group by day, week (Mon to Sun) or month
+  const key=k=>{if(atG==="day")return k;if(atG==="month")return k.slice(0,7);const d=atD(k),o=(d.getDay()+6)%7;d.setDate(d.getDate()-o);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+  const G=[],gi={};D.forEach(x=>{const k=key(x[0]);let g=gi[k];if(!g){g=gi[k]={k,ls:0,lv:0,n:0,ts:0,tv:0,s:0,v:0};G.push(g)}g.ls+=x[1];g.lv+=x[2];g.n+=x[5];g.ts+=x[6];g.tv+=x[7];g.s=Math.max(g.s,x[3]);g.v=Math.max(g.v,x[4])});
+  const MET={logins:["Logins",g=>[g.ls,g.lv],v=>v],people:[atG==="day"?"People active":"Most people active in a day",g=>[g.s,g.v],v=>v],signups:["New accounts",g=>[g.n,0],v=>v],time:["Time on site",g=>[g.ts,g.tv],v=>hrs(v)]};
+  const M=MET[atM],vals=G.map(g=>M[1](g)),mx=Math.max(1,...vals.map(v=>v[0]+v[1]));
+  const lab=g=>atG==="month"?atD(g.k+"-01").toLocaleDateString("en-GB",{month:"short",year:"2-digit"}):atFmt(g.k);
+  const ttl=g=>atG==="week"?"Week of "+atFmt(g.k):atG==="month"?atD(g.k+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"}):atFmt(g.k,{weekday:"short",day:"numeric",month:"short"});
+  const step=Math.max(1,Math.ceil(G.length/10));
+  // month table
+  const MO={};D.forEach(x=>{const m=x[0].slice(0,7),o=MO[m]=MO[m]||{m,n:0,ls:0,lv:0,ts:0,tv:0};o.n+=x[5];o.ls+=x[1];o.lv+=x[2];o.ts+=x[6];o.tv+=x[7]});
+  (atData.monthly||[]).forEach(x=>{if(MO[x.m]){MO[x.m].s=x.s;MO[x.m].v=x.v}});
+  const months=Object.values(MO).sort((a,b)=>a.m<b.m?1:-1);
+  // growth line: running total of student accounts
+  let run=0;const cum=D.map(x=>run+=x[5]);const cmx=Math.max(1,run),W=Math.max(1,D.length-1);
+  const pts=cum.map((v,i)=>(i/W*100).toFixed(2)+","+(100-v/cmx*96).toFixed(2)).join(" ");
+  const SEC=(atData.sections||[]),timeRows=SEC.filter(x=>x.secs>0&&!ACTN[x.s]&&!ACTX[x.s]),actRows=SEC.filter(x=>(ACTN[x.s]||ACTX[x.s])&&x.hits>0).sort((a,b)=>b.hits-a.hits);
+  const tsum=timeRows.reduce((a,x)=>a+x.secs,0),tmx=Math.max(1,...timeRows.map(x=>x.secs)),amx=Math.max(1,...actRows.map(x=>x.hits));
+  const lvE=Object.entries(atData.levels||{}).sort((a,b)=>b[1]-a[1]),lmx=Math.max(1,...lvE.map(e=>e[1]));
+  const top=atData.top||[];
+  const seg=(attr,cur,opts)=>`<div class="seg">${opts.map(([k,t])=>`<button data-${attr}="${k}" aria-pressed="${cur===k}">${t}</button>`).join("")}</div>`;
+  main.innerHTML=`
+  <div class="at-hero"><div><div class="eyebrow">Since day one · ${T.day1?atFmt(T.day1,{day:"numeric",month:"long",year:"numeric"}):"—"} · days counted in India time</div><h1>All time</h1></div><button class="btn" id="atCsv">Download daily numbers (CSV)</button></div>
+  <div class="stats">
+    <div class="stat"><div class="eyebrow">Total logins</div><div class="v">${(ls+lv).toLocaleString("en-IN")}</div><div class="s">${ls.toLocaleString("en-IN")} by students · ${lv.toLocaleString("en-IN")} by visitors</div></div>
+    <div class="stat"><div class="eyebrow">Student accounts</div><div class="v">${T.accounts}</div><div class="s">${T.back} came back (${pct(T.back,T.accounts)}%)</div></div>
+    <div class="stat"><div class="eyebrow">Visitors without an account</div><div class="v">${T.visitors}</div><div class="s">${pct(T.accounts,T.accounts+T.visitors)}% of everyone signed up</div></div>
+    <div class="stat"><div class="eyebrow">Time on site</div><div class="v">${hrs(ts+tv)}</div><div class="s">${hrs(ts)} students · ${hrs(tv)} visitors</div></div>
+    <div class="stat"><div class="eyebrow">Days live</div><div class="v">${nDays}</div><div class="s">about ${nDays?((ls+lv)/nDays).toFixed(1):0} logins a day</div></div>
+  </div>
+  <div class="stats at-stats">
+    <div class="stat"><div class="eyebrow">Logins per student</div><div class="v">${T.accounts?(ls/T.accounts).toFixed(1):0}</div><div class="s">average since they joined</div></div>
+    <div class="stat"><div class="eyebrow">Time per student</div><div class="v">${T.used_s?mins(ts/T.used_s):"—"}</div><div class="s">${T.used_s} students have recorded time</div></div>
+    <div class="stat"><div class="eyebrow">Busiest day</div><div class="v">${busy[0]?atFmt(busy[0]):"—"}</div><div class="s">${busy[1]+busy[2]} logins · most students in a day: ${busyS[3]}${busyS[0]?" on "+atFmt(busyS[0]):""}</div></div>
+    <div class="stat"><div class="eyebrow">Phone numbers</div><div class="v">${T.phones}</div><div class="s">of ${T.accounts} student accounts</div></div>
+    <div class="stat"><div class="eyebrow">Test series</div><div class="v">${T.enrolled}</div><div class="s">enrolled · ${T.attempts} test attempt${T.attempts===1?"":"s"}</div></div>
+  </div>
+  <div class="card"><div class="row sp" style="margin-bottom:12px"><h2>${M[0]} per ${atG}</h2><div class="row">${seg("am",atM,[["logins","Logins"],["people","People"],["signups","New accounts"],["time","Time"]])}${seg("ag",atG,[["day","Daily"],["week","Weekly"],["month","Monthly"]])}</div></div>
+    <div class="legend" style="margin-bottom:6px"><span><i style="background:var(--accent)"></i>Students</span>${atM==="signups"?"":`<span><i style="background:#8B93A7"></i>Visitors</span>`}</div>
+    <div class="chart at-chart">${G.map((g,i)=>{const v=vals[i],t=v[0]+v[1];return `<div class="col" title="${ttl(g)}: ${M[2](v[0])} students${atM==="signups"?"":", "+M[2](v[1])+" visitors"}">${G.length<=18&&t?`<div class="cv">${M[2](t)}</div>`:""}${v[1]?`<div class="g" style="height:${v[1]/mx*100}%"></div>`:""}${v[0]?`<div class="e" style="height:${v[0]/mx*100}%"></div>`:""}</div>`}).join("")}</div>
+    <div class="at-xl">${G.map((g,i)=>`<span>${(i%step===0||i===G.length-1)?lab(g):""}</span>`).join("")}</div>
+    <p class="muted" style="font-size:.8rem;margin-top:10px">A login is one sign-in or one opening of the site. ${T.internal} internal account${T.internal===1?" is":"s are"} left out of every number on this page.</p></div>
+  <div class="card"><div class="row sp" style="margin-bottom:10px"><h2>Month by month</h2><span class="muted" style="font-size:.8rem">newest first</span></div>
+      <div class="tbl"><table><thead><tr><th>Month</th><th style="text-align:right">New accounts</th><th style="text-align:right">Student logins</th><th style="text-align:right">Visitor logins</th><th style="text-align:right">Active students</th><th style="text-align:right">Visitors</th><th style="text-align:right">Time on site</th></tr></thead><tbody>
+      ${months.map(o=>`<tr><td>${atD(o.m+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</td><td class="num" style="text-align:right">${o.n}</td><td class="num" style="text-align:right">${o.ls}</td><td class="num" style="text-align:right">${o.lv}</td><td class="num" style="text-align:right">${o.s||0}</td><td class="num" style="text-align:right">${o.v||0}</td><td class="num" style="text-align:right">${hrs(o.ts+o.tv)}</td></tr>`).join("")}
+      <tr style="font-weight:600"><td>All time</td><td class="num" style="text-align:right">${T.accounts}</td><td class="num" style="text-align:right">${ls}</td><td class="num" style="text-align:right">${lv}</td><td class="num" style="text-align:right">${T.ever_active_s}</td><td class="num" style="text-align:right">${T.ever_active_v}</td><td class="num" style="text-align:right">${hrs(ts+tv)}</td></tr>
+      </tbody></table></div></div>
+  <div class="an-grid">
+    <div class="card"><div class="row sp" style="margin-bottom:10px"><h2>Student accounts over time</h2><span class="muted" style="font-size:.8rem">running total</span></div>
+      <svg class="at-line" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Running total of student accounts"><polygon points="0,100 ${pts} 100,100"/><polyline points="${pts}"/></svg>
+      <div class="at-kv"><span>${D[0]?atFmt(D[0][0]):""} · ${cum[0]||0}</span><span>${D.length?atFmt(D[D.length-1][0]):""} · ${run}</span></div></div>
+    <div class="card"><h2 style="margin-bottom:8px">Accounts by level</h2>${lvE.map(([k,v])=>`<div class="an-bar"><span class="an-l">${LV[k]||esc(k)}</span><span class="an-v num">${v} <span class="muted">· ${pct(v,T.accounts)}%</span></span><div class="an-t"><i style="width:${v/lmx*100}%"></i></div></div>`).join("")}</div>
+  </div>
+  <div class="an-grid">
+    <div class="card"><div class="row sp" style="margin-bottom:10px"><h2>Time by section, all time</h2><span class="muted" style="font-size:.8rem">students only</span></div>
+      ${timeRows.length?timeRows.map(x=>`<div class="an-bar"><span class="an-l">${esc(SECN[x.s]||SECX[x.s]||x.s)}</span><span class="an-v num">${hrs(x.secs)} <span class="muted">· ${pct(x.secs,tsum)}%</span></span><div class="an-t"><i style="width:${x.secs/tmx*100}%"></i></div><span class="an-s muted">${x.users} student${x.users===1?"":"s"}</span></div>`).join(""):`<p class="muted">No time recorded yet.</p>`}</div>
+    <div class="card"><div class="row sp" style="margin-bottom:10px"><h2>Key actions, all time</h2><span class="muted" style="font-size:.8rem">count · students</span></div>
+      ${actRows.length?actRows.map(x=>`<div class="an-bar"><span class="an-l">${esc(ACTN[x.s]||ACTX[x.s])}</span><span class="an-v num">${x.hits.toLocaleString("en-IN")} <span class="muted">· ${x.users}</span></span><div class="an-t"><i style="width:${x.hits/amx*100}%"></i></div></div>`).join(""):`<p class="muted">No actions recorded yet.</p>`}</div>
+  </div>
+  <div class="row sp"><h2>Most active students, all time</h2><span class="muted" style="font-size:.8rem">top ${top.length} by logins</span></div>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Level</th><th style="text-align:right">Logins</th><th style="text-align:right">Time on site</th><th style="text-align:right">Days used</th><th>Joined</th><th>Last login</th></tr></thead><tbody>
+  ${top.map((x,i)=>`<tr><td class="num">${i+1}</td><td>${esc(x.name||"")||'<span class="muted">—</span>'}</td><td>${esc(x.email||"")}</td><td>${LV[x.level]||'<span class="muted">Not set</span>'}</td><td class="num" style="text-align:right">${x.logins}</td><td class="num" style="text-align:right">${mins(x.secs)}</td><td class="num" style="text-align:right">${x.days||"—"}</td><td class="num">${x.joined?istDate(x.joined):"—"}</td><td class="num">${x.last?ago(x.last):"never"}</td></tr>`).join("")}
+  </tbody></table></div>`;
+  document.getElementById("atCsv").onclick=atCsv;
+  main.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>{atM=b.dataset.am;paintAllTime()});
+  main.querySelectorAll("[data-ag]").forEach(b=>b.onclick=()=>{atG=b.dataset.ag;paintAllTime()});
 }
 /* ---------- Overview: who is here, who came back, who went quiet ---------- */
 let usageRows=[],ovDay="today",ovWho="students",sortBy="seen";
