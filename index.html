@@ -1651,17 +1651,17 @@ main{padding-bottom:120px}
 </div></section>
 
 <section class="lx-sec" id="lp-hoot"><div class="lx-w">
-  <img class="lx-hootbig lx-rv" src="/media/hoot/s_desk.webp" alt="Hoot the owl studying at a desk" loading="lazy">
-  <div class="lx-fh lx-rv"><span class="lx-lab">Meet Hoot</span><h2>The night owl who studies with you</h2><p class="lx-mu">Hoot cheers when you get it right, shows up when you slip, and keeps your streak alive through attempt season.</p></div>
+  <div class="lx-fh lx-rv"><span class="lx-lab">Meet Hoot</span><h2>The night owl who studies with you</h2><p class="lx-mu">Hoot cheers when you get it right, shows up when you slip, and keeps you on track through attempt season.</p></div>
   <div class="lx-hoots lx-rv">
-    <div class="lx-hoot"><img src="/media/hoot/party.webp" alt="" loading="lazy"><b>Sahi jawab!</b><span>A cheer for every right answer</span></div>
-    <div class="lx-hoot"><img src="/media/hoot/oops.webp" alt="" loading="lazy"><b>Not quite</b><span>You get the reason, straight away</span></div>
-    <div class="lx-hoot"><img src="/media/hoot/fire.webp" alt="" loading="lazy"><b>On fire</b><span>Three in a row and confetti flies</span></div>
-    <div class="lx-hoot"><img src="/media/hoot/study.webp" alt="" loading="lazy"><b>Late-night grind</b><span>Company for the 1 a.m. chapters</span></div>
-    <div class="lx-hoot"><img src="/media/hoot/nervous.webp" alt="" loading="lazy"><b>Exam countdown</b><span>A daily nudge, zero panic</span></div>
-    <div class="lx-hoot"><img src="/media/hoot/trophy.webp" alt="" loading="lazy"><b>Exam-ready</b><span>Big scores get a proper celebration</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/party.webp?v=2" alt="" loading="lazy"><b>Sahi jawab!</b><span>A cheer for every right answer</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/oops.webp?v=2" alt="" loading="lazy"><b>Not quite</b><span>You get the reason, straight away</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/wave.webp?v=2" alt="" loading="lazy"><b>Today's plan</b><span>Always know what to tick off next</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/study.webp?v=2" alt="" loading="lazy"><b>Late-night grind</b><span>Company for the 1 a.m. chapters</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/nervous.webp?v=2" alt="" loading="lazy"><b>Exam countdown</b><span>Timed tests before the real one</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/wow.webp?v=2" alt="" loading="lazy"><b>Marks that matter</b><span>See which chapters carry the marks</span></div>
   </div>
 </div></section>
+
 <section class="lx-w lx-sec">
 <div class="lx-end lx-rv">
 <h2>Your next study session <span class="lx-gd">starts here.</span></h2>
@@ -2909,7 +2909,7 @@ function welcome(gate){
     <div class="au-grid">
       <aside class="au-side">
         <span class="au-pill">100% free for CA students</span>
-        <img class="hoot au-hoot" src="/media/hoot/wave.webp" alt="">
+        <img class="hoot au-hoot" src="/media/hoot/wave.webp?v=2" alt="">
         <h1>Hey! Let's get you <em>exam-ready</em></h1>
         <p class="au-sub">CA Foundation, Inter &amp; Final, all in one place.</p>
         <ul class="au-ticks">${tk("A study plan built around your attempt date")}${tk("RTPs, MTPs, past papers and chapter-wise analysis")}${tk("10-minute MCQs and full mock exams")}${tk("Progress saved on every device")}</ul>
@@ -3901,7 +3901,7 @@ function anFit(f){
   if(!window._anS){window._anS=1;let q=0;const on=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const x=document.getElementById("anF");if(x){const d=x.contentDocument,t=d&&d.querySelector(".tabs");if(t)anStick(x)}})};window.anStick=g=>{try{const d=g.contentDocument,t=d.querySelector(".tabs"),hd=document.querySelector("header.wrap.top");let top=0;if(hd&&/sticky|fixed/.test(getComputedStyle(hd).position))top=Math.max(0,hd.getBoundingClientRect().bottom);const y=top-g.getBoundingClientRect().top,max=d.body.offsetHeight-t.offsetHeight-t.offsetTop;t.style.transform=y>t.offsetTop?`translateY(${Math.min(max,y-t.offsetTop)}px)`:""}catch(_){}};window.addEventListener("scroll",on,{passive:true});window.addEventListener("resize",()=>{const x=document.getElementById("anF");if(x){x._h=0;try{const h=Math.ceil(x.contentDocument.body.offsetHeight);if(h>200)x.style.height=h+"px"}catch(_){}}})}
 }
 window.anFit=anFit;
-const hoot=(n,cls)=>`<img class="hoot ${cls||""}" src="/media/hoot/${n}.webp" alt="" decoding="async">`;
+const hoot=(n,cls)=>`<img class="hoot ${cls||""}" src="/media/hoot/${n}.webp?v=2" alt="" decoding="async">`;
 const hpick=a=>a[Math.floor(Math.random()*a.length)];
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;const box=document.createElement("div");box.className="cft";const cols=["#F2B10C","#1F2A5C","#4C8DF6","#1FA971","#F2613F"];
   for(let i=0;i<(n||30);i++){const p=document.createElement("i");p.style.cssText=`left:${50+(Math.random()*60-30)}%;background:${cols[i%cols.length]};--x:${(Math.random()*2-1)*46}vw;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.15}s;animation-duration:${1.1+Math.random()*.9}s;${i%3?"":"border-radius:50%"}`;box.appendChild(p)}
