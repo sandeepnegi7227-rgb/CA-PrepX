@@ -3,7 +3,7 @@
 <meta name="description" content="Which chapters carry the most marks in CA Foundation? Counted from ICAI's own past papers, June 2024 to September 2026, for all four papers. Free from CA PrepX.">
 <meta property="og:title" content="CA Foundation Jan 2027: where the marks come from"><meta property="og:description" content="Chapter-wise marks for all four papers, counted from ICAI past papers. Free."><meta property="og:image" content="https://caprepx.com/logo-512.png"><meta property="og:type" content="article">
 <link rel="icon" href="/logo-64.png" type="image/png"><link rel="canonical" href="https://caprepx.com/analysis">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FFFDF9;color:#1F2430;font-family:Manrope,system-ui,sans-serif;line-height:1.45}
 h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600}
@@ -53,6 +53,7 @@ body>header{background:#FFFDF9!important;color:#1F2430!important;border-bottom:1
 .pvt button{font-size:1rem;padding:10px 22px;font-family:Outfit,system-ui,sans-serif}.pvt button.on{background:linear-gradient(180deg,#FBC531,#E9A300);color:#1B1403;box-shadow:0 6px 16px rgba(233,163,0,.35)}
 .gxf select{border-color:#EAE2D2}.gxt td.av{background:#FBF1D6}
 @media(max-width:900px){.hero .pvt{position:static;margin-top:16px;width:100%}.hero .pvt{gap:2px;padding:4px}.hero .pvt button{flex:1;padding:9px 2px;font-size:.84rem}}</style><!--/thx-->
+<link rel="stylesheet" href="/analysis-fun.css?v=1">
 </head><body>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("emb");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!a.target)a.target="_top"},true)}</script>
 <header><div class="wrap"><a class="brand" href="/"><img src="/logo-180.png" alt="CA PrepX logo">CA PrepX</a><a class="btn gold" href="/">Open the free app</a></div></header>
@@ -127,4 +128,5 @@ var rank=rows.slice().sort(function(x,y){return y._a-x._a});rows.forEach(functio
 var q=c.querySelector(".gxq table");if(q){var nq=q.rows[0].cells.length-1,uq=n&&n<nq?n:nq;[].slice.call(q.rows).forEach(function(r){for(var i=1;i<r.cells.length;i++)r.cells[i].hidden=i>uq});q.querySelectorAll(".qb").forEach(function(b){b.classList.toggle("dim",!!hl&&b.getAttribute("data-c")!==hl)})}}
 document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-gf]");if(s)ap(s.closest(".gx"))});
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-pt]");if(!b)return;var sec=b.closest("section"),k=b.getAttribute("data-pt");sec.querySelectorAll(".pv").forEach(function(x){x.hidden=x.getAttribute("data-pv")!==k});sec.querySelectorAll("[data-pt]").forEach(function(x){x.classList.toggle("on",x===b)})});})();</script>
+<script src="/analysis-fun.js?v=1"></script>
 </body></html>

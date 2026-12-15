@@ -364,8 +364,8 @@ body:not(.lp-on):not(.au-on) #bnav{background:linear-gradient(180deg,#FFF8E6 0%,
 @media(max-width:1100px){.hm-loop{grid-template-columns:repeat(3,minmax(0,1fr))}.hm-gl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:719px){.hm-sec{padding-top:30px}.hm-steps{grid-template-columns:1fr}.hm-loop,.hm-gl{grid-template-columns:1fr 1fr}.hm-gl b{font-size:1.6rem}.hm-gl button,.hm-loop button{padding:14px}.hm-ul{white-space:normal}}
 
-.an-frame{border:1px solid var(--line);border-radius:20px;overflow:hidden;height:calc(100vh - 150px);min-height:560px;background:#fff;box-shadow:0 8px 24px rgba(60,45,10,.08)}
-.an-frame iframe{width:100%;height:100%;border:0;display:block}
+.an-frame{border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:560px;background:#FFFDF6;box-shadow:0 8px 24px rgba(60,45,10,.08)}
+.an-frame iframe{width:100%;height:1400px;border:0;display:block}
 @media(max-width:719px){
 body:not(.lp-on):not(.au-on){padding-left:0;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 body:not(.lp-on):not(.au-on) #bnav{flex-direction:row !important;left:0 !important;right:0 !important;top:auto !important;bottom:0 !important;width:auto;max-height:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom)) !important;border-right:0 !important;border-top:1px solid var(--line) !important;gap:2px !important;overflow-x:auto;overflow-y:hidden;justify-content:space-between;box-shadow:0 -8px 24px rgba(60,45,10,.10) !important}
@@ -483,6 +483,32 @@ body:not(.lp-on):not(.au-on) #bnav{flex-direction:row !important;left:0 !importa
 #lp .lx-hootbig{display:block;width:min(300px,62vw);height:auto;margin:0 auto 6px;filter:drop-shadow(0 14px 24px rgba(31,36,48,.2))}
 @media(max-width:719px){.hmkc{padding-right:16px;padding-top:96px}.hmkc .hmk{top:8px;right:10px;margin-top:0;width:92px;height:92px}}
 @media(prefers-reduced-motion:reduce){.hoot,.hbud .hb,.hres .hr,#au .au-hoot{animation:none!important}}
+
+/* ---------- Notes: one slide fitted to the screen ---------- */
+.nt-stage{--nth:calc(100dvh - 250px);margin-top:6px}
+.nt-stage .nt-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:nowrap}
+.nt-ct{font-weight:700;display:flex;align-items:baseline;gap:8px;white-space:nowrap}.nt-ct b{font-size:1.25rem}.nt-ct small{font-weight:500;color:var(--muted);font-size:.8rem}
+.nt-tb{display:flex;gap:8px;flex:none}
+.nt-wrap{position:relative}
+.nt-stage .nt-view{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0;gap:0;outline:0;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.nt-stage .nt-view::-webkit-scrollbar{display:none}
+.nt-stage .nt-sl{flex:0 0 100%;width:auto;max-width:none;margin:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0 8px}
+.nt-stage .nt-sl img{width:auto;height:auto;max-width:100%;max-height:max(320px,var(--nth));aspect-ratio:4/5;object-fit:contain}
+.nt-stage .nt-sl figcaption{width:min(100%,calc(max(320px,var(--nth)) * .8));padding:6px 4px 0}
+.nt-ar{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.14);display:grid;place-items:center;padding:0 0 4px}
+.nt-ar:hover{background:var(--gold,#F2B10C);color:#1B1403}
+.nt-al{left:4px}.nt-arr{right:4px}
+.nt-stage.at0 .nt-al,.nt-stage.atn .nt-arr{opacity:.25;pointer-events:none}
+.nt-dots{display:flex;justify-content:center;gap:7px;margin:8px 0 4px;flex-wrap:wrap}
+.nt-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:all .2s}
+.nt-dots button.on{background:var(--gold,#F2B10C);width:24px;border-radius:9px}
+.nt-stage.full{position:fixed;inset:0;z-index:200;background:#0B0B0C;margin:0;padding:10px 12px 8px;--nth:calc(100dvh - 118px);display:flex;flex-direction:column;justify-content:center}
+.nt-stage.full .nt-tools{position:static;background:transparent;border:0;box-shadow:none;padding:0 4px}
+.nt-stage.full .nt-ct,.nt-stage.full .nt-ct small{color:#fff}.nt-stage.full .nt-sl figcaption{color:#B9B3A3}
+.nt-stage.full .nt-sl img{border-color:#2B2B30;box-shadow:none}
+.nt-stage.full .nt-dots button{background:#3A3A40}.nt-stage.full .nt-dots button.on{background:#F2B10C}
+html.nt-lock,html.nt-lock body{overflow:hidden}
+@media(max-width:719px){.nt-stage{--nth:calc(100dvh - 300px)}.nt-ar{width:38px;height:38px;font-size:1.4rem;opacity:.9}.nt-ct small{display:none}.nt-stage.full{padding:8px 6px}}
 </style>
 <style>
 html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
@@ -2994,7 +3020,20 @@ async function ntPdf(p,i,btn){
   }catch(x){alert("Could not prepare the PDF. Check your connection and try again.")}
   NT.dl=false;btn.innerHTML=t;btn.disabled=false;
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ntp],[data-ntc],[data-ntz],[data-ntd]");if(!b)return;
+const ntCur=()=>{const v=document.getElementById("ntView");return v?Math.round(v.scrollLeft/Math.max(1,v.clientWidth)):0};
+function ntGo(k){const v=document.getElementById("ntView");if(!v)return;k=Math.max(0,Math.min(v.children.length-1,k));v.scrollTo({left:k*v.clientWidth,behavior:"smooth"})}
+function ntMark(){const v=document.getElementById("ntView");if(!v)return;const k=ntCur(),n=v.children.length;const l=document.getElementById("ntN");if(l)l.textContent=k+1;
+  document.querySelectorAll("#ntDots button").forEach((d,i)=>d.classList.toggle("on",i===k));
+  const st=document.getElementById("ntStage");if(st){st.classList.toggle("at0",k===0);st.classList.toggle("atn",k===n-1)}}
+function ntInit(){const v=document.getElementById("ntView");if(!v||v._nt)return;v._nt=1;let t;v.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(ntMark,60)},{passive:true});ntMark()}
+function ntFull(on){const st=document.getElementById("ntStage");if(!st)return;const k=ntCur();st.classList.toggle("full",on);document.documentElement.classList.toggle("nt-lock",on);const b=document.getElementById("ntF");if(b)b.textContent=on?"✕ Close":"⛶ Full screen";
+  const v=document.getElementById("ntView");requestAnimationFrame(()=>{v.scrollTo({left:k*v.clientWidth});ntMark()})}
+document.addEventListener("keydown",e=>{const v=document.getElementById("ntView");if(!v||/^(INPUT|SELECT|TEXTAREA)$/.test((e.target.tagName||"")))return;
+  if(e.key==="ArrowRight"){ntGo(ntCur()+1);e.preventDefault()}else if(e.key==="ArrowLeft"){ntGo(ntCur()-1);e.preventDefault()}else if(e.key==="Escape"){ntFull(false)}});
+window.addEventListener("resize",()=>{const v=document.getElementById("ntView");if(v){const k=+((document.getElementById("ntN")||{}).textContent||1)-1;v.scrollTo({left:k*v.clientWidth})}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nts],[data-ntg],[data-ntf]");if(!b)return;
+  if(b.dataset.nts){ntGo(ntCur()+(+b.dataset.nts))}else if(b.dataset.ntg){ntGo(+b.dataset.ntg)}else{ntFull(!document.getElementById("ntStage").classList.contains("full"))}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ntp],[data-ntc],[data-ntz],[data-ntd]");if(!b)return;document.documentElement.classList.remove("nt-lock");
   if(b.dataset.ntz){const z=b.dataset.ntz;NT.z=z==="0"?100:Math.min(250,Math.max(50,NT.z+(+z)));ntZoom();return}
   if(b.dataset.ntd){ntPdf(NT.p,NT.c,b);return}
   if(b.dataset.ntp){NT.p=b.dataset.ntp;NT.c=-1}else{NT.c=+b.dataset.ntc}render();window.scrollTo({top:0})});
@@ -3002,23 +3041,24 @@ document.addEventListener("change",e=>{if(e.target&&e.target.id==="ntC"){NT.c=+e
 const VIEWS={
 notes(){
   const ps=LEVELS.foundation.papers;if(!NTN[NT.p])NT.p=ps[0].id;const P=ps.find(p=>p.id===NT.p),CN=NTN[NT.p];
-  const head=`<div class="hm-fh" style="margin-top:10px"><span class="hm-lab">Notes</span><h2>Chapter notes, ready to revise</h2><p class="muted">Revision notes for every chapter of CA Foundation, slide by slide. Pick a subject, then a chapter. Zoom in to read, or download the chapter as a PDF.</p></div>
+  const head=`<div class="hm-fh" style="margin-top:10px"><span class="hm-lab">Notes</span><h2>Chapter notes, ready to revise</h2><p class="muted">Revision notes for every chapter of CA Foundation, slide by slide. Pick a subject, then a chapter. Swipe through the slides, go full screen to read, or download the chapter as a PDF.</p></div>
   <div class="nt-bar"><div class="nt-subs" role="tablist" aria-label="Subject">${ps.map(p=>`<button role="tab" aria-selected="${p.id===NT.p}" class="${p.id===NT.p?"on":""}" data-ntp="${p.id}"><small>Paper ${p.no}</small>${esc(p.name)}</button>`).join("")}</div>
   <div class="nt-fl nt-fl1"><label>Chapter<select id="ntC"><option value="-1">All chapters</option>${CN.map((_,i)=>`<option value="${i}"${i===NT.c?" selected":""}>${i+1}. ${esc(chName(NT.p,i))}</option>`).join("")}</select></label></div></div>`;
   if(NT.c<0||NT.c>=CN.length)return head+`<div class="nt-grid nt-gi">${CN.map((n,i)=>`<button class="nt-ch nt-cv" data-ntc="${i}"><img src="${ntDir(NT.p,i)}/t.jpg" alt="" loading="lazy" width="360" height="450"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><span class="nt-nm">${esc(chName(NT.p,i))}</span><span class="nt-mt">${n} slides · Open notes →</span></button>`).join("")}</div>`;
   const i=NT.c,n=CN[i],dir=ntDir(NT.p,i),cn=esc(chName(NT.p,i));
-  setTimeout(ntZoom,0);
+  setTimeout(ntInit,0);
   return head+`<div class="nt-top"><button class="btn sm" data-ntc="-1">← All chapters</button><span class="muted">Paper ${P.no} · ${esc(P.name)}</span></div>
   <div class="nt-hero"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><div><h2>${cn}</h2><p class="muted">${n} slides</p></div></div>
-  <div class="nt-tools"><div class="nt-zm" role="group" aria-label="Zoom"><button data-ntz="-25" aria-label="Zoom out">−</button><span id="ntZl">${NT.z}%</span><button data-ntz="25" aria-label="Zoom in">+</button><button data-ntz="0" class="nt-fit">Fit</button></div>
-  <button class="btn primary sm" data-ntd="1">⬇ Download PDF</button></div>
-  <div class="nt-view" id="ntView" style="--ntz:${NT.z/100}">${Array.from({length:n},(_,k)=>{const f=`${dir}/${String(k+1).padStart(2,"0")}.jpg`;return `<figure class="nt-sl"><img src="${f}" alt="${cn}, slide ${k+1} of ${n}" ${k>1?'loading="lazy"':''} width="1080" height="1350"><figcaption><span>Slide ${k+1} / ${n}</span><a href="${f}" download="CA PrepX - Ch ${i+1} slide ${k+1}.jpg">Save image</a></figcaption></figure>`}).join("")}</div>
+  <div class="nt-stage" id="ntStage"><div class="nt-tools"><span class="nt-ct"><b id="ntN">1</b> / ${n}<small>Swipe or use the arrows</small></span><span class="nt-tb"><button class="btn sm" data-ntf="1" id="ntF">⛶ Full screen</button><button class="btn primary sm" data-ntd="1">⬇ PDF</button></span></div>
+  <div class="nt-wrap"><button class="nt-ar nt-al" data-nts="-1" aria-label="Previous slide">‹</button><button class="nt-ar nt-arr" data-nts="1" aria-label="Next slide">›</button>
+  <div class="nt-view" id="ntView" tabindex="0">${Array.from({length:n},(_,k)=>{const f=`${dir}/${String(k+1).padStart(2,"0")}.jpg`;return `<figure class="nt-sl"><img src="${f}" alt="${cn}, slide ${k+1} of ${n}" ${k>1?'loading="lazy"':''} width="1080" height="1350"><figcaption><span>Slide ${k+1} / ${n}</span><a href="${f}" download="CA PrepX - Ch ${i+1} slide ${k+1}.jpg">Save image</a></figcaption></figure>`}).join("")}</div></div>
+  <div class="nt-dots" id="ntDots">${Array.from({length:n},(_,k)=>`<button data-ntg="${k}" aria-label="Slide ${k+1}"${k?"":' class="on"'}></button>`).join("")}</div></div>
   <div class="nt-nav">${i>0?`<button class="btn" data-ntc="${i-1}">← ${esc(chName(NT.p,i-1))}</button>`:"<span></span>"}${i<CN.length-1?`<button class="btn primary" data-ntc="${i+1}">${esc(chName(NT.p,i+1))} →</button>`:"<span></span>"}</div>
   <div class="card nt-cta"><div><b>Done revising?</b><p class="muted">Test this chapter with 10-minute MCQs.</p></div><button class="btn primary" data-tab="practice">Practise MCQs</button></div>`},
 analysis(){  const A={foundation:["/analysis","CA Foundation","all four papers"],inter:["/analysis-inter","CA Intermediate","all six papers"],final:["/analysis-final","CA Final","Papers 1 to 5"]}[S.level];
   if(!A)return `<div class="card"><h2>Paper analysis</h2><p class="muted" style="margin-top:6px">Analysis for CA Final is not ready yet.</p></div>`;
   return `<div class="hm-fh" style="margin-top:10px"><span class="hm-lab">Paper-wise analysis</span><h2>See which chapters carry the marks</h2><p class="muted">Chapter-wise analysis of ${A[2]} for ${A[1]}, counted from ICAI's own papers.</p></div>
-  <div class="an-frame"><iframe src="${A[0]}?embed=1" title="${A[1]} paper-wise analysis" loading="lazy"></iframe></div>
+  <div class="an-frame"><iframe id="anF" src="${A[0]}?embed=1" title="${A[1]} paper-wise analysis" scrolling="no" onload="anFit(this)"></iframe></div>
   <div style="text-align:center;margin-top:14px"><a class="btn" data-ana="tab" href="${A[0]}" target="_blank" rel="noopener" style="text-decoration:none">Open in a full page →</a></div>`;
 },
 tests(){return testsView()},
@@ -3851,6 +3891,16 @@ function testResults(){
    <div class="card"><div class="card-h"><h2>Review</h2><div class="row"><button class="btn sm" data-mode="history">History</button><button class="btn sm" data-act="newtest">New test</button><button class="btn sm primary" data-mode="mistakes">Fix my mistakes</button></div></div>
    <div class="review">${T.qs.map((q,i)=>{const a=T.ans[i],r=a===q.a;return `<div class="rv ${r?"ok":"no"}"><div class="rv-h"><span class="num muted">${i+1}</span><span class="pill ${r?"good":"bad"}">${r?"Correct":a===null?"Skipped":"Wrong"}</span></div><p><b>${esc(q.q)}</b></p><p class="muted" style="font-size:.9rem">${a!==null&&!r?`You: ${"ABCD"[a]}. ${esc(q.o[a])} · `:""}Answer: ${"ABCD"[q.a]}. ${esc(q.o[q.a])}</p><p style="font-size:.9rem">${esc(q.w)}</p></div>`}).join("")}</div></div>`;
 }
+function anFit(f){
+  const fit=()=>{try{const d=f.contentDocument;if(!d||!d.body)return;const h=Math.ceil(d.body.offsetHeight);if(h>200&&Math.abs(h-(f._h||0))>1){f._h=h;f.style.height=h+"px"}}catch(_){}};
+  const stick=()=>{try{const d=f.contentDocument,t=d&&d.querySelector(".tabs");if(!t||!f.isConnected)return;const hd=document.querySelector("header.wrap.top");let top=0;
+    if(hd&&/sticky|fixed/.test(getComputedStyle(hd).position))top=Math.max(0,hd.getBoundingClientRect().bottom);
+    const y=top-f.getBoundingClientRect().top,max=d.body.offsetHeight-t.offsetHeight-t.offsetTop;t.style.transform=y>t.offsetTop?`translateY(${Math.min(max,y-t.offsetTop)}px)`:""}catch(_){}};
+  fit();stick();
+  try{const d=f.contentDocument;if(window.ResizeObserver)new ResizeObserver(fit).observe(d.body);d.addEventListener("click",()=>{setTimeout(fit,40);setTimeout(fit,400)});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit)}catch(_){}
+  if(!window._anS){window._anS=1;let q=0;const on=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const x=document.getElementById("anF");if(x){const d=x.contentDocument,t=d&&d.querySelector(".tabs");if(t)anStick(x)}})};window.anStick=g=>{try{const d=g.contentDocument,t=d.querySelector(".tabs"),hd=document.querySelector("header.wrap.top");let top=0;if(hd&&/sticky|fixed/.test(getComputedStyle(hd).position))top=Math.max(0,hd.getBoundingClientRect().bottom);const y=top-g.getBoundingClientRect().top,max=d.body.offsetHeight-t.offsetHeight-t.offsetTop;t.style.transform=y>t.offsetTop?`translateY(${Math.min(max,y-t.offsetTop)}px)`:""}catch(_){}};window.addEventListener("scroll",on,{passive:true});window.addEventListener("resize",()=>{const x=document.getElementById("anF");if(x){x._h=0;try{const h=Math.ceil(x.contentDocument.body.offsetHeight);if(h>200)x.style.height=h+"px"}catch(_){}}})}
+}
+window.anFit=anFit;
 const hoot=(n,cls)=>`<img class="hoot ${cls||""}" src="/media/hoot/${n}.webp" alt="" decoding="async">`;
 const hpick=a=>a[Math.floor(Math.random()*a.length)];
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;const box=document.createElement("div");box.className="cft";const cols=["#F2B10C","#1F2A5C","#4C8DF6","#1FA971","#F2613F"];
