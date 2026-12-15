@@ -377,6 +377,21 @@ body:not(.lp-on):not(.au-on) #bnav{flex-direction:row !important;left:0 !importa
 }
 
 /* ---------- Notes tab ---------- */
+.nt-fl.nt-fl1{grid-template-columns:1fr}
+.nt-gi{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.nt-cv{padding:10px}.nt-cv img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:4px}
+.nt-cv .nt-no{font-size:1.1rem}.nt-cv .nt-nm{font-size:.95rem}
+.nt-tools{position:sticky;top:8px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:12px;box-shadow:0 8px 22px rgba(60,45,10,.10)}
+.nt-zm{display:flex;align-items:center;gap:4px}
+.nt-zm button{min-width:40px;height:38px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font:600 1.15rem Outfit,system-ui,sans-serif;cursor:pointer}
+.nt-zm button.nt-fit{font-size:.85rem;padding:0 12px}
+.nt-zm span{min-width:56px;text-align:center;font:600 .9rem Outfit,system-ui,sans-serif;color:var(--muted)}
+.nt-view{overflow-x:auto;padding-bottom:6px}
+.nt-sl{margin:0 auto 16px;width:calc(min(100%,640px) * var(--ntz,1));max-width:none}
+.nt-sl img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(60,45,10,.10);background:#fff}
+.nt-sl figcaption{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);padding:6px 4px 0}
+.nt-sl figcaption a{color:var(--accent);font-weight:600;text-decoration:none}
+@media(max-width:640px){.nt-tools{top:4px}.nt-tools .btn{padding:8px 12px}.nt-zm button{min-width:36px}}
 .nt-bar{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:18px;box-shadow:0 8px 24px rgba(60,45,10,.06)}
 .nt-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .nt-subs button{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:14px;padding:10px 12px;text-align:left;font:600 .92rem/1.25 Outfit,system-ui,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -2953,39 +2968,53 @@ function barsHTML(){
     const cls=r===null?"":r<50?"low":r<70?"mid":"";
     return `<div class="bar-row"><span class="lbl"><span class="pno">P${p.no}</span> ${esc(p.name)}</span><span class="num" style="text-align:right">${r===null?"—":r+"%"}</span><div class="track"><div class="fill ${cls}" style="width:${r||0}%"></div></div></div>`}).join("")}</div>`;
 }
-/* ---------- Notes tab ---------- */
-const NT={d:null,l:false,e:false,p:"F1",c:-1,q:""};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ntp],[data-ntc]");if(b){if(b.dataset.ntp){NT.p=b.dataset.ntp;NT.c=-1;NT.q=""}else{NT.c=+b.dataset.ntc;NT.q=""}render();window.scrollTo({top:0});return}
-  const a=e.target.closest(".nt-toc a");if(a){e.preventDefault();const el=document.getElementById(a.getAttribute("href").slice(1));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}});
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="ntC"){NT.c=+e.target.value;NT.q="";render();window.scrollTo({top:0})}});
-let ntT=0;document.addEventListener("input",e=>{if(e.target&&e.target.id==="ntQ"){NT.q=e.target.value;clearTimeout(ntT);ntT=setTimeout(()=>{render();const el=document.getElementById("ntQ");if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(x){}}},250)}});
+/* ---------- Notes tab (slide notes) ---------- */
+const NT={p:"F1",c:-1,z:100,dl:false};
+const NTN={F1:[8,8,6,7,8,7,8,7,7,8,9],F2:[7,14,10,10,8,8,9],F3:[7,6,5,8,6,6,7,7,6,5,5,6,6,8,7,7,7,7],F4:[7,10,8,7,7,7,7,7,7,6]};
+const ntDir=(p,i)=>`/notes/f/${p}-${String(i+1).padStart(2,"0")}`;
+const ntZoom=()=>{const v=document.getElementById("ntView");if(v)v.style.setProperty("--ntz",NT.z/100);const l=document.getElementById("ntZl");if(l)l.textContent=NT.z+"%"};
+async function ntPdf(p,i,btn){
+  if(NT.dl)return;NT.dl=true;const t=btn.innerHTML;btn.innerHTML="Preparing PDF…";btn.disabled=true;
+  try{
+    const n=NTN[p][i],imgs=[];for(let k=1;k<=n;k++){const r=await fetch(`${ntDir(p,i)}/${String(k).padStart(2,"0")}.jpg`);if(!r.ok)throw 0;imgs.push(new Uint8Array(await r.arrayBuffer()))}
+    const W=425.2,H=531.5,enc=new TextEncoder(),parts=[],offs=[];let len=0;
+    const add=x=>{const u=typeof x==="string"?enc.encode(x):x;parts.push(u);len+=u.length};
+    const obj=(id,body,stream)=>{offs[id]=len;add(`${id} 0 obj\n${body}\n`);if(stream){add("stream\n");add(stream);add("\nendstream\n")}add("endobj\n")};
+    add("%PDF-1.4\n");
+    const kids=imgs.map((_,k)=>`${3+k*3} 0 R`).join(" ");
+    obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`);
+    imgs.forEach((im,k)=>{const pg=3+k*3;const cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+      obj(pg,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${pg+1} 0 R >> >> /Contents ${pg+2} 0 R >>`);
+      obj(pg+1,`<< /Type /XObject /Subtype /Image /Width 1080 /Height 1350 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.length} >>`,im);
+      obj(pg+2,`<< /Length ${cs.length} >>`,enc.encode(cs))});
+    const total=2+n*3,xref=len;add(`xref\n0 ${total+1}\n0000000000 65535 f \n`+Array.from({length:total},(_,k)=>String(offs[k+1]).padStart(10,"0")+" 00000 n \n").join(""));
+    add(`trailer\n<< /Size ${total+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    const url=URL.createObjectURL(new Blob(parts,{type:"application/pdf"}));const a=document.createElement("a");a.href=url;
+    a.download=`CA PrepX - ${LEVELS.foundation.papers.find(x=>x.id===p).name} - Ch ${i+1} ${chName(p,i)}.pdf`.replace(/[\\/:*?"<>|]/g,"");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  }catch(x){alert("Could not prepare the PDF. Check your connection and try again.")}
+  NT.dl=false;btn.innerHTML=t;btn.disabled=false;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ntp],[data-ntc],[data-ntz],[data-ntd]");if(!b)return;
+  if(b.dataset.ntz){const z=b.dataset.ntz;NT.z=z==="0"?100:Math.min(250,Math.max(50,NT.z+(+z)));ntZoom();return}
+  if(b.dataset.ntd){ntPdf(NT.p,NT.c,b);return}
+  if(b.dataset.ntp){NT.p=b.dataset.ntp;NT.c=-1}else{NT.c=+b.dataset.ntc}render();window.scrollTo({top:0})});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="ntC"){NT.c=+e.target.value;render();window.scrollTo({top:0})}});
 const VIEWS={
 notes(){
-  if(!NT.d){if(!NT.l){NT.l=true;fetch("/notes-foundation.json").then(r=>r.json()).then(d=>{NT.d=d;NT.l=false;render()}).catch(()=>{NT.l=false;NT.e=true;render()})}
-    return `<div class="hm-fh" style="margin-top:10px"><span class="hm-lab">Notes</span><h2>Chapter notes, ready to revise</h2></div><div class="card"><p class="muted">${NT.e?"Notes could not be loaded. Check your connection and open this tab again.":"Loading notes…"}</p></div>`}
-  const ps=LEVELS.foundation.papers;if(!NT.d[NT.p])NT.p=ps[0].id;const P=ps.find(p=>p.id===NT.p),CH=NT.d[NT.p],q=NT.q.trim().toLowerCase();
-  const head=`<div class="hm-fh" style="margin-top:10px"><span class="hm-lab">Notes</span><h2>Chapter notes, ready to revise</h2><p class="muted">Short notes for every chapter of CA Foundation: meanings, formulas, tables and exam points. Pick a subject, then a chapter.</p></div>
+  const ps=LEVELS.foundation.papers;if(!NTN[NT.p])NT.p=ps[0].id;const P=ps.find(p=>p.id===NT.p),CN=NTN[NT.p];
+  const head=`<div class="hm-fh" style="margin-top:10px"><span class="hm-lab">Notes</span><h2>Chapter notes, ready to revise</h2><p class="muted">Revision notes for every chapter of CA Foundation, slide by slide. Pick a subject, then a chapter. Zoom in to read, or download the chapter as a PDF.</p></div>
   <div class="nt-bar"><div class="nt-subs" role="tablist" aria-label="Subject">${ps.map(p=>`<button role="tab" aria-selected="${p.id===NT.p}" class="${p.id===NT.p?"on":""}" data-ntp="${p.id}"><small>Paper ${p.no}</small>${esc(p.name)}</button>`).join("")}</div>
-  <div class="nt-fl"><label>Chapter<select id="ntC"><option value="-1">All chapters</option>${CH.map((c,i)=>`<option value="${i}"${i===NT.c?" selected":""}>${i+1}. ${esc(chName(NT.p,i))}</option>`).join("")}</select></label><label>Search in this subject<input id="ntQ" type="search" placeholder="e.g. goodwill, elasticity" value="${esc(NT.q)}" autocomplete="off"></label></div></div>`;
-  const blk=b=>{const k=b[0],v=b[1];
-    if(k==="p")return `<p>${esc(v)}</p>`;
-    if(k==="u")return `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-    if(k==="f")return `<div class="nt-f">${v.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`;
-    if(k==="x")return `<div class="nt-x"><b>Exam tip</b>${esc(v)}</div>`;
-    if(k==="e")return `<div class="nt-e"><b>Example</b>${esc(v)}</div>`;
-    if(k==="t")return `<div class="nt-tw"><table class="nt-c${v[0].length}"><thead><tr>${v[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${v.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    return ""};
-  const txt=se=>(se.h+" "+se.b.map(b=>typeof b[1]==="string"?b[1]:b[1].flat().join(" ")).join(" ")).toLowerCase();
-  if(q){const hits=[];CH.forEach((c,i)=>c.forEach(se=>{if(txt(se).includes(q))hits.push([i,se])}));
-    return head+(hits.length?`<p class="muted nt-cnt">${hits.length} section${hits.length>1?"s":""} found in ${esc(P.name)}</p>`+hits.slice(0,40).map(([i,se])=>`<article class="nt-sec"><button class="nt-crumb" data-ntc="${i}">${i+1}. ${esc(chName(NT.p,i))} →</button><h3>${esc(se.h)}</h3>${se.b.map(blk).join("")}</article>`).join(""):`<div class="card"><p class="muted">Nothing found for "${esc(NT.q)}" in ${esc(P.name)}. Try another word or another subject.</p></div>`)}
-  if(NT.c<0||!CH[NT.c])return head+`<div class="nt-grid">${CH.map((c,i)=>`<button class="nt-ch" data-ntc="${i}"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><span class="nt-nm">${esc(chName(NT.p,i))}</span><span class="nt-mt">${c.length} topics · Read notes →</span></button>`).join("")}</div>`;
-  const c=CH[NT.c],i=NT.c;
+  <div class="nt-fl nt-fl1"><label>Chapter<select id="ntC"><option value="-1">All chapters</option>${CN.map((_,i)=>`<option value="${i}"${i===NT.c?" selected":""}>${i+1}. ${esc(chName(NT.p,i))}</option>`).join("")}</select></label></div></div>`;
+  if(NT.c<0||NT.c>=CN.length)return head+`<div class="nt-grid nt-gi">${CN.map((n,i)=>`<button class="nt-ch nt-cv" data-ntc="${i}"><img src="${ntDir(NT.p,i)}/t.jpg" alt="" loading="lazy" width="360" height="450"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><span class="nt-nm">${esc(chName(NT.p,i))}</span><span class="nt-mt">${n} slides · Open notes →</span></button>`).join("")}</div>`;
+  const i=NT.c,n=CN[i],dir=ntDir(NT.p,i),cn=esc(chName(NT.p,i));
+  setTimeout(ntZoom,0);
   return head+`<div class="nt-top"><button class="btn sm" data-ntc="-1">← All chapters</button><span class="muted">Paper ${P.no} · ${esc(P.name)}</span></div>
-  <div class="nt-hero"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><div><h2>${esc(chName(NT.p,i))}</h2><p class="muted">${c.length} topics · about ${Math.max(2,Math.round(c.reduce((n,se)=>n+txt(se).split(" ").length,0)/180))} min read</p></div></div>
-  <div class="nt-toc">${c.map((se,j)=>`<a href="#nt-s${j}">${esc(se.h)}</a>`).join("")}</div>
-  ${c.map((se,j)=>`<article class="nt-sec" id="nt-s${j}"><h3>${esc(se.h)}</h3>${se.b.map(blk).join("")}</article>`).join("")}
-  <div class="nt-nav">${i>0?`<button class="btn" data-ntc="${i-1}">← ${esc(chName(NT.p,i-1))}</button>`:"<span></span>"}${i<CH.length-1?`<button class="btn primary" data-ntc="${i+1}">${esc(chName(NT.p,i+1))} →</button>`:"<span></span>"}</div>
-  <div class="card nt-cta"><div><b>Done reading?</b><p class="muted">Test this chapter with 10-minute MCQs.</p></div><button class="btn primary" data-tab="practice">Practise MCQs</button></div>`},
+  <div class="nt-hero"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><div><h2>${cn}</h2><p class="muted">${n} slides</p></div></div>
+  <div class="nt-tools"><div class="nt-zm" role="group" aria-label="Zoom"><button data-ntz="-25" aria-label="Zoom out">−</button><span id="ntZl">${NT.z}%</span><button data-ntz="25" aria-label="Zoom in">+</button><button data-ntz="0" class="nt-fit">Fit</button></div>
+  <button class="btn primary sm" data-ntd="1">⬇ Download PDF</button></div>
+  <div class="nt-view" id="ntView" style="--ntz:${NT.z/100}">${Array.from({length:n},(_,k)=>{const f=`${dir}/${String(k+1).padStart(2,"0")}.jpg`;return `<figure class="nt-sl"><img src="${f}" alt="${cn}, slide ${k+1} of ${n}" ${k>1?'loading="lazy"':''} width="1080" height="1350"><figcaption><span>Slide ${k+1} / ${n}</span><a href="${f}" download="CA PrepX - Ch ${i+1} slide ${k+1}.jpg">Save image</a></figcaption></figure>`}).join("")}</div>
+  <div class="nt-nav">${i>0?`<button class="btn" data-ntc="${i-1}">← ${esc(chName(NT.p,i-1))}</button>`:"<span></span>"}${i<CN.length-1?`<button class="btn primary" data-ntc="${i+1}">${esc(chName(NT.p,i+1))} →</button>`:"<span></span>"}</div>
+  <div class="card nt-cta"><div><b>Done revising?</b><p class="muted">Test this chapter with 10-minute MCQs.</p></div><button class="btn primary" data-tab="practice">Practise MCQs</button></div>`},
 analysis(){  const A={foundation:["/analysis","CA Foundation","all four papers"],inter:["/analysis-inter","CA Intermediate","all six papers"],final:["/analysis-final","CA Final","Papers 1 to 5"]}[S.level];
   if(!A)return `<div class="card"><h2>Paper analysis</h2><p class="muted" style="margin-top:6px">Analysis for CA Final is not ready yet.</p></div>`;
   return `<div class="hm-fh" style="margin-top:10px"><span class="hm-lab">Paper-wise analysis</span><h2>See which chapters carry the marks</h2><p class="muted">Chapter-wise analysis of ${A[2]} for ${A[1]}, counted from ICAI's own papers.</p></div>
