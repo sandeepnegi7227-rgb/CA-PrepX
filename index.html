@@ -426,6 +426,48 @@ body:not(.lp-on):not(.au-on) #bnav{flex-direction:row !important;left:0 !importa
 .nt-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .nt-cta p{margin:2px 0 0}
 @media(max-width:719px){.nt-subs{grid-template-columns:repeat(2,1fr)}.nt-fl{grid-template-columns:1fr}.nt-sec{padding:14px}.nt-hero{padding:14px}.nt-grid{grid-template-columns:1fr}}
+
+/* ---------- Hoot the study buddy ---------- */
+.hoot{object-fit:contain;filter:drop-shadow(0 8px 14px rgba(31,36,48,.18));user-select:none;-webkit-user-drag:none}
+:root[data-theme=dark] .hoot{filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+@keyframes hbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes hpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.18) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes hshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-6deg)}40%{transform:translateX(6px) rotate(6deg)}60%{transform:translateX(-4px) rotate(-3deg)}80%{transform:translateX(4px) rotate(3deg)}}
+.hbud{display:flex;align-items:center;gap:16px;padding:12px 18px;margin:0 0 18px;border-radius:22px;background:linear-gradient(120deg,rgba(242,177,12,.16),rgba(242,177,12,.03) 60%),var(--surface);border-color:rgba(242,177,12,.45);overflow:visible}
+.hbud .hb{width:96px;height:96px;flex:none;margin:-24px 0 -8px -6px;animation:hbob 3.6s ease-in-out infinite}
+.hbud .hbt{flex:1;min-width:0}
+.hbud .hbt b{font:400 1.22rem/1.25 "Young Serif",Georgia,serif;display:block}
+.hbud .hbt p{margin:3px 0 0;font-size:.93rem}
+.hbud .btn{flex:none;white-space:nowrap}
+.why.hw{display:flex;gap:12px;align-items:flex-start}
+.why.hw.ok{background:rgba(30,142,90,.10);border:1px solid rgba(30,142,90,.28)}
+.why.hw.no{background:rgba(214,69,69,.07);border:1px solid rgba(214,69,69,.22)}
+.why .hq{width:60px;height:60px;flex:none;margin:-8px 0 -6px -4px}
+.why.ok .hq{animation:hpop .55s cubic-bezier(.2,1.4,.4,1) both}
+.why.no .hq{animation:hshake .5s ease both}
+.hres{display:flex;align-items:center;gap:16px;margin-bottom:14px;overflow:visible}
+.hres .hr{width:104px;height:104px;flex:none;margin:-18px 0 -10px -4px;animation:hpop .7s cubic-bezier(.2,1.4,.4,1) both,hbob 3.4s ease-in-out .8s infinite}
+.hres b{font:400 1.3rem/1.25 "Young Serif",Georgia,serif;display:block}
+.hres p{margin:3px 0 0}
+.toast{display:inline-flex;align-items:center;gap:8px}
+.toast .ht{width:30px;height:30px;margin:-6px 0 -6px -6px;filter:none}
+.cft{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
+.cft i{position:absolute;top:38%;width:10px;height:14px;border-radius:3px;opacity:0;animation:cfall 1.6s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes cfall{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:1}25%{transform:translate(calc(var(--x)*.55),-34vh) rotate(calc(var(--r)*.4)) scale(1);opacity:1}100%{transform:translate(var(--x),62vh) rotate(var(--r)) scale(.9);opacity:0}}
+#au .au-hoot{width:112px;height:112px;display:block;margin:0 0 6px -8px;animation:hbob 3.6s ease-in-out infinite}
+#lp .lx-hoots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:26px}
+#lp .lx-hoot{background:var(--card,#fff);border:1px solid var(--line,#EAE2D2);border-radius:20px;padding:18px 10px 16px;text-align:center;transition:transform .2s ease,box-shadow .2s ease}
+#lp[data-m=dark] .lx-hoot{background:#141416;border-color:#2B2B30}
+#lp .lx-hoot:hover{transform:translateY(-6px) rotate(-1.5deg);box-shadow:0 14px 30px rgba(60,45,10,.14)}
+#lp .lx-hoot img{width:104px;height:104px;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 8px 14px rgba(31,36,48,.18))}
+#lp .lx-hoot:hover img{animation:hbob 1.1s ease-in-out infinite}
+#lp .lx-hoot b{display:block;font-size:.98rem}#lp .lx-hoot span{font-size:.84rem;opacity:.72}
+@media(max-width:900px){#lp .lx-hoots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:719px){.hbud{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}.hbud .hb{width:72px;height:72px;margin:-18px 0 0 -4px}.hbud .hbt{flex:1 1 60%}.hbud .hbt b{font-size:1.05rem}.hbud .btn{width:100%;justify-content:center}.hres .hr{width:80px;height:80px}#lp .lx-hoots{grid-template-columns:repeat(2,minmax(0,1fr))}#lp .lx-hoot img{width:84px;height:84px}#au .au-hoot{width:84px;height:84px}}
+.hmkc{position:relative;padding-right:150px}.hmkc .hmk{position:absolute;right:14px;top:50%;width:128px;height:128px;margin-top:-64px}
+#lp .lx-hootbig{display:block;width:min(300px,62vw);height:auto;margin:0 auto 6px;filter:drop-shadow(0 14px 24px rgba(31,36,48,.2))}
+@media(max-width:719px){.hmkc{padding-right:16px;padding-top:96px}.hmkc .hmk{top:8px;right:10px;margin-top:0;width:92px;height:92px}}
+@media(prefers-reduced-motion:reduce){.hoot,.hbud .hb,.hres .hr,#au .au-hoot{animation:none!important}}
 </style>
 <style>
 html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
@@ -1567,6 +1609,18 @@ main{padding-bottom:120px}
 <div class="lx-pain lx-rv"><span>ICAI-aligned terminology</span><span>RTP, MTP and PYQ papers</span><span>Chapter-wise preparation</span><span>Full-length mock exams</span><span>Performance tracking</span></div>
 </div></section>
 
+<section class="lx-sec" id="lp-hoot"><div class="lx-w">
+  <img class="lx-hootbig lx-rv" src="/media/hoot/s_desk.webp" alt="Hoot the owl studying at a desk" loading="lazy">
+  <div class="lx-fh lx-rv"><span class="lx-lab">Meet Hoot</span><h2>The night owl who studies with you</h2><p class="lx-mu">Hoot cheers when you get it right, shows up when you slip, and keeps your streak alive through attempt season.</p></div>
+  <div class="lx-hoots lx-rv">
+    <div class="lx-hoot"><img src="/media/hoot/party.webp" alt="" loading="lazy"><b>Sahi jawab!</b><span>A cheer for every right answer</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/oops.webp" alt="" loading="lazy"><b>Not quite</b><span>You get the reason, straight away</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/fire.webp" alt="" loading="lazy"><b>On fire</b><span>Three in a row and confetti flies</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/study.webp" alt="" loading="lazy"><b>Late-night grind</b><span>Company for the 1 a.m. chapters</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/nervous.webp" alt="" loading="lazy"><b>Exam countdown</b><span>A daily nudge, zero panic</span></div>
+    <div class="lx-hoot"><img src="/media/hoot/trophy.webp" alt="" loading="lazy"><b>Exam-ready</b><span>Big scores get a proper celebration</span></div>
+  </div>
+</div></section>
 <section class="lx-w lx-sec">
 <div class="lx-end lx-rv">
 <h2>Your next study session <span class="lx-gd">starts here.</span></h2>
@@ -2333,7 +2387,7 @@ function ixReview(a){const P=ixPat(a.pid);const sc=ixScore(a),tot=ixMarks(P);
   const wUI=P.desc.length?`<div class="card"><div class="card-h"><h2>${P.mcq.length?"Step 2 · ":""}Written answers</h2><span class="pill ${a.status==="done"?"good":""}">${sc.desc}/${a.selfMax}</span></div>
     <p class="muted" style="font-size:.88rem;margin-bottom:10px">Compare each answer with ICAI's and give yourself marks honestly: steps, working notes and presentation count. Only the questions the paper lets you count are added up.</p>
     ${P.desc.map(g=>`<div class="ix-sh" style="margin-top:8px"><b>${esc(g.label)}</b>${g.choose?`<span class="muted">best ${g.choose} optional count</span>`:""}</div>${g.qs.map(q=>{const k=g.id+"|"+q.no,att=a.dd[k];return `<div class="ix-wrow"><span><b>${/^CS/.test(q.no)?"Written":"Q"+esc(q.no)}</b> <span class="muted">${q.m} marks${q.comp?" · compulsory":""}${att?"":" · not attempted"}</span>${a.ans&&a.ans.length?`<button class="btn ghost sm abq" data-abgo="${a.id}">Answer book</button>`:""}</span><input type="number" min="0" max="${q.m}" step="0.5" inputmode="decimal" id="ixw-${a.id}-${g.id}-${q.no}" value="${(a.wm||{})[k]??""}" placeholder="0" aria-label="Marks for ${q.no}"></div>`}).join("")}`).join("")}</div>`:"";
-  return `<div class="card mksum"><div><div class="eyebrow">${esc(a.title)}</div><h2 style="margin-top:4px">${a.status==="done"?"Your result":"Submitted. ICAI's answers are unlocked."}</h2></div>
+  return `<div class="card mksum hmkc">${hoot(a.status==="done"?"s_grad":"s_exam","hmk")}<div><div class="eyebrow">${esc(a.title)}</div><h2 style="margin-top:4px">${a.status==="done"?"Your result":"Submitted. ICAI's answers are unlocked."}</h2></div>
     <div class="mkfacts">${P.mcq.length?`<div><b>${kd?sc.mcq:"—"}/${a.mcqMax}</b><span>MCQs</span></div>`:""}${P.desc.length?`<div><b>${a.status==="done"?sc.desc:"—"}/${a.selfMax}</b><span>Written</span></div>`:""}<div><b>${a.status==="done"?sc.total:"—"}/${tot}</b><span>Total</span></div><div><b>${mm(a.used)}</b><span>Time taken</span></div></div>
     ${a.status==="done"?`<p class="ix-verdict ${pass?"pass":"fail"}">${pass?(sc.total>=60?"Exemption level (60+). Excellent.":"Pass level (40+). Keep pushing for 60."):"Below the 40-mark pass line. Revise the weak areas and retake."}</p>`:""}
     <div class="row">${ansBtns}<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener">Question paper ↗</a></div></div>
@@ -2456,7 +2510,7 @@ function analysisView(){const A=mocks().filter(a=>a.status!=="in-progress");
 function mockResult(a){if(!a)return "";if(a.kind==="icai"||a.kind==="rtp")return ixReview(a);const qs=a.qs||QCACHE[a.paper];if(!qs)return `<div class="card"><p class="muted">Loading paper…</p></div>`;
   const mc=qs.filter(q=>q.sec==="mcq"),dc=qs.filter(q=>q.sec==="desc");const s=attScore(a);
   const secs=a.used!=null?a.used:0;
-  return `<div class="card mksum"><div><div class="eyebrow">${esc(a.title)}</div><h2 style="margin-top:4px">${a.status==="done"?"Your result":"Submitted. Now mark your written answers."}</h2></div>
+  return `<div class="card mksum hmkc">${hoot(a.status==="done"?"s_grad":"s_exam","hmk")}<div><div class="eyebrow">${esc(a.title)}</div><h2 style="margin-top:4px">${a.status==="done"?"Your result":"Submitted. Now mark your written answers."}</h2></div>
     <div class="mkfacts"><div><b>${s.obj}</b><span>Objective</span></div>${dc.length?`<div><b>${s.self}</b><span>Self-assessed</span></div>`:""}<div><b>${s.tot}</b><span>Total</span></div><div><b>${mm(secs)}</b><span>Time taken</span></div></div>
     <div class="row"><button class="btn sm" data-mk="mine">All my tests</button>${a.kind==="full"?`<button class="btn sm" data-mkstart="${esc(a.paper)}">Retake paper</button>`:""}</div></div>
   ${dc.length?`<h2 style="margin:6px 0 0">Written answers</h2><p class="muted" style="margin-bottom:6px">Compare your answer with ICAI's suggested answer and tick each point you covered.${a.rules&&a.rules.choose?` Only Question ${(a.rules.compulsory||[]).join(", ")} plus your best ${a.rules.choose} of the rest count.`:""}</p>
@@ -2814,6 +2868,7 @@ function welcome(gate){
     <div class="au-grid">
       <aside class="au-side">
         <span class="au-pill">100% free for CA students</span>
+        <img class="hoot au-hoot" src="/media/hoot/wave.webp" alt="">
         <h1>Hey! Let's get you <em>exam-ready</em></h1>
         <p class="au-sub">CA Foundation, Inter &amp; Final, all in one place.</p>
         <ul class="au-ticks">${tk("A study plan built around your attempt date")}${tk("RTPs, MTPs, past papers and chapter-wise analysis")}${tk("10-minute MCQs and full mock exams")}${tk("Progress saved on every device")}</ul>
@@ -3096,6 +3151,13 @@ home(){
     ["target","Fix weak spots",wn?`${wn} questions to redo`:"Redo what you got wrong",`data-mode="mistakes"`]
   ];
   const fh=(l,h,p)=>`<div class="hm-fh"><span class="hm-lab">${l}</span><h2>${h}</h2>${p?`<p class="muted">${p}</p>`:""}</div>`;
+  let hst=0;try{hst=+streak()||0}catch(_){}const hhr=new Date().getHours(),prA=`data-tab="practice" data-sub="mcq"`;
+  const bud=!hasProg?["wave","Hi, I'm Hoot. I'll be around while you prepare.","Start with a two-minute study plan and I'll keep you on it.",`data-tab="plan" data-sub="study"`,"Build my plan"]
+    :wn?["think",`${wn} question${wn>1?"s are":" is"} waiting for a second try.`,"Fix them now and they stop coming back.",`data-mode="mistakes"`,"Fix weak spots"]
+    :hst>=3?["fire",`${hst}-day streak. Don't break it today.`,"One quick set keeps it alive.",prA,"Practise now"]
+    :n&&n>0&&n<=30?["nervous",`${n} days to go. Breathe.`,"One chapter today keeps the panic away.",chA,"Open chapter"]
+    :hhr>=22||hhr<5?["study","Late-night grind? I'm up too.","One 10-minute set, then sleep.",prA,"Practise now"]
+    :["strong","A little every day adds up.","Ten minutes of MCQs is enough to keep moving.",prA,"Practise now"];
   return `<div class="home-top hm-hero">
   <div class="hm-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1648201637025-1c77b9be3013?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy"></div>
   <div class="home-hero">
@@ -3111,6 +3173,7 @@ home(){
       <button class="today-go" ${main.a}><span>${main.b}</span><span aria-hidden="true">→</span></button>
     </div>
   </div>
+  <div class="card hbud">${hoot(bud[0],"hb")}<div class="hbt"><b>${bud[1]}</b><p class="muted">${bud[2]}</p></div><button class="btn primary sm" ${bud[3]}>${bud[4]} →</button></div>
   <section class="hm-sec">${fh("Progress","Your preparation, at a glance",hasProg?"":"Your numbers appear here as soon as you tick a chapter or try a practice set.")}
     <div class="hm-gl">
       <button data-tab="resources" data-sub="syllabus"><b class="g">${rd} / ${tot}</b><span>Chapters ticked off</span></button>
@@ -3570,7 +3633,7 @@ async function planDocx2(btn){track("plan.download");
   z.file("word/_rels/document.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdH" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rIdH1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header2.xml"/><Relationship Id="rIdF" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/><Relationship Id="rIdF1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer2.xml"/></Relationships>`);
   const blob=await z.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6},mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
   const el=document.createElement("a");el.href=URL.createObjectURL(blob);el.download=`CA-PrepX-${lv.label}-study-plan-${iso(today)}.docx`;document.body.appendChild(el);el.click();setTimeout(()=>{URL.revokeObjectURL(el.href);el.remove()},1500);
-  toast("Plan downloaded. Print it, stick it up, crush it.");
+  toast("Plan downloaded. Print it, stick it up, crush it.","party");
   }catch(e){console.error(e);toast("Couldn't create the file. Check your connection and try again.")}
   if(btn){btn.disabled=false;btn.innerHTML=old}
 }
@@ -3661,7 +3724,7 @@ async function planDocx(btn){
   z.file("word/_rels/document.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdH" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rIdF" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`);
   const blob=await z.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6},mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`CA-PrepX-${lv.label}-study-plan-${iso(today)}.docx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
-  toast("Plan downloaded. Print it, stick it up, crush it.");
+  toast("Plan downloaded. Print it, stick it up, crush it.","party");
   }catch(e){toast("Couldn't create the file. Check your connection and try again.")}
   if(btn){btn.disabled=false;btn.textContent=old}
 }
@@ -3691,7 +3754,10 @@ function paintQ(){
 function answer(i){track("mcq.answer");
   if(answered||!cur)return;answered=true;const ok=i===cur.a;
   document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===cur.a)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
-  document.getElementById("why").innerHTML=`<div class="why"><b style="color:${ok?"var(--good)":"var(--tick)"}">${ok?["Nailed it!","Sahi jawab!","Correct!","Spot on!"][Math.floor(Math.random()*4)]:"Not quite — it's "+"ABCD"[cur.a]+"."}</b> ${esc(cur.w)}</div>`;
+  sess.run=ok?(sess.run||0)+1:0;const hot=ok&&sess.run>=3;
+  const say=hot?(sess.run===3?"3 in a row. On fire!":sess.run+" in a row. Keep going!"):ok?hpick(["Nailed it!","Sahi jawab!","Correct!","Spot on!","Bilkul sahi!"]):"Not quite — it's "+"ABCD"[cur.a]+".";
+  document.getElementById("why").innerHTML=`<div class="why hw ${ok?"ok":"no"}">${hoot(hot?"fire":ok?hpick(["party","cool","strong","wow"]):"oops","hq")}<div><b style="color:${ok?"var(--good)":"var(--tick)"}">${say}</b> ${esc(cur.w)}</div></div>`;
+  if(hot&&sess.run%3===0)confetti(24);
   record(cur,ok);sess.n++;if(ok)sess.ok++;save();document.getElementById("sess").textContent=`This session: ${sess.ok}/${sess.n}`;
 }
 /* timed test */
@@ -3746,7 +3812,9 @@ function finishTest(){
 }
 function testResults(){
   const pct=Math.round(T.ok/T.qs.length*100);const by={};T.qs.forEach((q,i)=>{by[q.p]=by[q.p]||{n:0,ok:0};by[q.p].n++;if(T.ans[i]===q.a)by[q.p].ok++});
-  return `<div class="stats"><div class="stat"><div class="eyebrow">Score</div><div class="v">${T.ok}/${T.qs.length}</div><div class="s">${pct}% correct</div></div>
+  const hb=pct>=90?["wow","Outstanding. Yeh hui na baat!","Keep this form and the paper is yours."]:pct>=70?["trophy","Exam-ready on this set.","Keep this energy for the next one."]:pct>=50?["strong","Almost there.","Fix the misses below and try again."]:["study","Revise first, then come back.","Every miss below shows you what to read tonight."];
+  if(pct>=70&&!T.cft){T.cft=1;setTimeout(()=>confetti(pct>=90?60:36),200)}
+  return `<div class="card hres">${hoot(hb[0],"hr")}<div><b>${hb[1]}</b><p class="muted">${hb[2]}</p></div></div><div class="stats"><div class="stat"><div class="eyebrow">Score</div><div class="v">${T.ok}/${T.qs.length}</div><div class="s">${pct}% correct</div></div>
    <div class="stat"><div class="eyebrow">Time taken</div><div class="v">${hm2(T.secs)}</div><div class="s">of ${hm2(T.limit)}</div></div>
    <div class="stat"><div class="eyebrow">Unanswered</div><div class="v">${T.ans.filter(a=>a===null).length}</div><div class="s">questions</div></div>
    <div class="stat"><div class="eyebrow">Verdict</div><div class="v" style="font-size:1.1rem;padding-top:6px">${pct>=70?"Exam-ready":pct>=50?"Almost there":"Revise first"}</div><div class="s">${pct>=70?"keep this energy":pct>=50?"fix the misses below":"ho jayega — back to the module"}</div></div></div>
@@ -3754,7 +3822,12 @@ function testResults(){
    <div class="card"><div class="card-h"><h2>Review</h2><div class="row"><button class="btn sm" data-mode="history">History</button><button class="btn sm" data-act="newtest">New test</button><button class="btn sm primary" data-mode="mistakes">Fix my mistakes</button></div></div>
    <div class="review">${T.qs.map((q,i)=>{const a=T.ans[i],r=a===q.a;return `<div class="rv ${r?"ok":"no"}"><div class="rv-h"><span class="num muted">${i+1}</span><span class="pill ${r?"good":"bad"}">${r?"Correct":a===null?"Skipped":"Wrong"}</span></div><p><b>${esc(q.q)}</b></p><p class="muted" style="font-size:.9rem">${a!==null&&!r?`You: ${"ABCD"[a]}. ${esc(q.o[a])} · `:""}Answer: ${"ABCD"[q.a]}. ${esc(q.o[q.a])}</p><p style="font-size:.9rem">${esc(q.w)}</p></div>`}).join("")}</div></div>`;
 }
-function toast(msg){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const hoot=(n,cls)=>`<img class="hoot ${cls||""}" src="/media/hoot/${n}.webp" alt="" decoding="async">`;
+const hpick=a=>a[Math.floor(Math.random()*a.length)];
+function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;const box=document.createElement("div");box.className="cft";const cols=["#F2B10C","#1F2A5C","#4C8DF6","#1FA971","#F2613F"];
+  for(let i=0;i<(n||30);i++){const p=document.createElement("i");p.style.cssText=`left:${50+(Math.random()*60-30)}%;background:${cols[i%cols.length]};--x:${(Math.random()*2-1)*46}vw;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.15}s;animation-duration:${1.1+Math.random()*.9}s;${i%3?"":"border-radius:50%"}`;box.appendChild(p)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),2400)}
+function toast(msg,h){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;if(h)t.insertAdjacentHTML("afterbegin",hoot(h,"ht"));document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 /* backup */
 function backupCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
 function restoreCode(c){try{const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(!o||!o.level||!LEVELS[o.level])return false;S=o;S.wrong=S.wrong||{};S.tests=S.tests||[];S.onboarded=true;save();return true}catch(e){return false}}
@@ -3935,7 +4008,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.act==="tchsend"){tchSend();return}if(t.dataset.act==="tchrefresh"){tchLoad(true);return}if(t.dataset.tchget){tchGet(t.dataset.tchget);return}if(t.dataset.tchdel){tchDel(t.dataset.tchdel);return}if(t.dataset.abtab){const [id,k]=t.dataset.abtab.split("|");window.__ab=window.__ab||{};window.__ab[id]=k;render();const el=document.getElementById("ab-"+id);if(el)el.scrollIntoView({block:"start"});return}if(t.dataset.abgo){const el=document.getElementById("ab-"+t.dataset.abgo);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(t.dataset.tchopen){tchOpen(t.dataset.tchopen);return}if(t.dataset.act==="tchclose"){const m=document.getElementById("tchModal");if(m)m.remove();return}
   if(t.dataset.tview){const x=S.tests.find(z=>(z.id||("old"+z.t))===t.dataset.tview);if(x&&x.qs){const qm=new Map(Q.map(q=>[String(q.id),q]));const keep=x.qs.map((id,i)=>[qm.get(String(id)),x.ans[i]]).filter(r=>r[0]);T={qs:keep.map(r=>r[0]),ans:keep.map(r=>r[1]),i:0,limit:x.limit||x.secs,secs:x.secs,ok:keep.filter(r=>r[1]===r[0].a).length,active:false,done:true,past:true};mode="test";go("practice");prMode="mcq";render();window.scrollTo({top:0})}return}
-  if(t.dataset.tredo){const x=pastTests().find(z=>z.key===t.dataset.tredo);if(x){const ids=x.wrong.filter(isWrong);if(!ids.length){toast("All fixed from this test. Nice!");return}window.__mt={key:x.key,title:x.kind+" · "+x.title,ids};mode="mistakes";cur=null;go("practice");prMode="mcq";render();window.scrollTo({top:0})}return}
+  if(t.dataset.tredo){const x=pastTests().find(z=>z.key===t.dataset.tredo);if(x){const ids=x.wrong.filter(isWrong);if(!ids.length){toast("All fixed from this test. Nice!","cool");return}window.__mt={key:x.key,title:x.kind+" · "+x.title,ids};mode="mistakes";cur=null;go("practice");prMode="mcq";render();window.scrollTo({top:0})}return}
   if(t.dataset.mode){if(T&&T.active&&t.dataset.mode!=="test")return;prMode="mcq";if(t.dataset.mode!=="mistakes"||mode!=="mistakes")window.__mt=null;if(T&&T.past)T=null;if(T&&T.done&&t.dataset.mode==="history")T=null;mode=t.dataset.mode;if(mode==="mistakes"){T=T&&T.done?null:T}cur=null;go("practice");render();window.scrollTo({top:0});return}
   if(t.dataset.topt!==undefined){T.ans[T.i]=+t.dataset.topt;paintTest();return}
   if(t.dataset.goto!==undefined){T.i=+t.dataset.goto;paintTest();return}
@@ -3988,7 +4061,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.chq){const [pid,j]=t.dataset.chq.split("|");mode="practice";window.__mp=pid;window.__mc=j;cur=null;go("practice");render();window.scrollTo({top:0});return}
   if(t.dataset.spm){spomMode=t.dataset.spm;if(t.dataset.sps){spomSet=t.dataset.sps;spomCur=null}go("spom");render();window.scrollTo({top:0});return}
   if(t.dataset.sps){spomSet=t.dataset.sps;spomCur=null;render();return}
-  if(t.dataset.spst){const [id,v]=t.dataset.spst.split("|");const sp=spomS();sp.st=sp.st||{};sp.st[id]=v;save();render();if(v==="passed")toast("Set passed. Shabaash!");return}
+  if(t.dataset.spst){const [id,v]=t.dataset.spst.split("|");const sp=spomS();sp.st=sp.st||{};sp.st[id]=v;save();render();if(v==="passed")toast("Set passed. Shabaash!","trophy");return}
   if(t.dataset.spc){const [id,j,l]=t.dataset.spc.split("|");const sp=spomS();sp.chap=sp.chap||{};const k=id+"|"+j,c0=sp.chap[k]||0,L2=+l;sp.chap[k]=c0>=L2?L2-1:L2;if(!sp.chap[k])delete sp.chap[k];window.__spOpen=id;save();render();return}
   if(t.dataset.spo!==undefined){if(spomAns!==false||!spomCur)return;spomAns=+t.dataset.spo;const sp=spomS();sp.mcq=(sp.mcq||[]).concat([{s:spomCur.p,ok:spomAns===spomCur.a,t:iso(today)}]).slice(-500);save();render();return}
   if(t.dataset.city){S.city=t.dataset.city;save();render();return}
