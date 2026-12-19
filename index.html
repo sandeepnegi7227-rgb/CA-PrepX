@@ -590,6 +590,53 @@ html.nt-lock,html.nt-lock body{overflow:hidden}
   .ntfun .nt-gi{grid-template-columns:repeat(2,1fr);gap:18px 12px}.ntfun .nt-nm{font-size:1.05rem}
   .ntfun .nt-tip{font-size:1.08rem;padding:12px 14px}.ntfun .nt-hero{box-shadow:4px 5px 0 var(--ink)}}
 @media(prefers-reduced-motion:reduce){.ntfun .nt-tip .nt-e,.ntfun .nt-subs button.on i{animation:none}}
+/* notes read mode: fun notebook notes on the page */
+.ntfun .nt-mode{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px;scroll-margin-top:12px}
+.ntfun .nt-mode button{border:2.5px solid var(--ink);border-radius:var(--sk2);background:#fff;color:var(--ink);font:700 1.15rem Kalam,cursive;padding:8px 18px 6px;cursor:pointer;box-shadow:3px 3px 0 rgba(27,42,92,.25);transition:transform .12s,box-shadow .12s}
+.ntfun .nt-mode button.on{background:var(--hi);box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px) rotate(-1deg)}
+.ntfun .nt-mode .nt-pdf{margin-left:auto;background:var(--y)}
+.ntfun .nf{max-width:860px;margin:0 auto}
+.ntfun .nf-load{background:#fff;border:2.5px dashed var(--ink);border-radius:var(--sk2);padding:22px;text-align:center;font-size:1.25rem}
+.ntfun .nt-tip mark.y{background:var(--y)}.ntfun .nt-tip mark.pk{background:var(--pk)}.ntfun .nt-tip mark.gr{background:var(--gr)}
+.ntfun .nf-toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.ntfun .nf-toc a{font-size:1.02rem;color:var(--ink);text-decoration:none;background:#fff;border:2px solid var(--ink);border-radius:12px 4px 12px 4px;padding:4px 12px 3px;transition:background .12s,transform .12s}
+.ntfun .nf-toc a:hover{background:var(--hi);transform:rotate(-1.5deg)}
+.ntfun .nf-sec{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:var(--sk2);box-shadow:5px 6px 0 rgba(27,42,92,.16);padding:22px 22px 12px;margin:0 0 30px;scroll-margin-top:16px;font-size:1.18rem;line-height:1.5}
+.ntfun .nf-sec::before{content:"";position:absolute;left:50%;top:-12px;width:96px;height:22px;margin-left:-48px;background:var(--hi);opacity:.9;transform:rotate(-2.5deg);border-left:2px dashed rgba(255,255,255,.8);border-right:2px dashed rgba(255,255,255,.8)}
+.ntfun .nf-sec:nth-of-type(even)::before{transform:rotate(2deg);background:rgba(255,160,190,.75)}
+.ntfun .nf-h{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.ntfun .nf-n{flex:none;display:grid;place-items:center;width:40px;height:40px;border:2.5px solid var(--ink);border-radius:50%;background:var(--hi);font:700 1.25rem Kalam,cursive;transform:rotate(-6deg)}
+.ntfun .nf-h h3{flex:0 1 auto;font-size:clamp(1.35rem,3.6vw,1.7rem);line-height:1.2;margin:0;width:fit-content;background:linear-gradient(transparent 60%,var(--hi) 60% 92%,transparent 92%);padding:0 4px}
+.ntfun .nf-em{flex:none;margin-left:auto;font-size:1.8rem;line-height:1}
+.ntfun .nf-sec:hover .nf-em{animation:ntwig 1.2s ease-in-out infinite}
+.ntfun .nf-p{margin:0 0 12px;color:var(--ink)!important}
+.ntfun .nf-u{list-style:none;margin:0 0 12px;padding:0}
+.ntfun .nf-u li{position:relative;padding:3px 0 3px 30px}
+.ntfun .nf-u li::before{content:"✏️";position:absolute;left:0;top:4px;font-size:1rem}
+.ntfun .nf-k{font-family:Kalam,cursive;font-weight:700;background:linear-gradient(transparent 62%,var(--hi) 62% 94%,transparent 94%)}
+.ntfun .nf-st{position:relative;border:2.5px solid var(--ink);border-radius:4px 4px 24px 4px;box-shadow:4px 5px 0 rgba(27,42,92,.85);padding:26px 16px 12px;margin:22px 4px 18px;line-height:1.45}
+.ntfun .nf-st div+div{margin-top:6px;padding-top:6px;border-top:2px dashed rgba(27,42,92,.25)}
+.ntfun .nf-lb{position:absolute;left:12px;top:-15px;background:var(--ink);color:#fff;font:700 .95rem Kalam,cursive;padding:3px 12px 1px;border-radius:var(--sk);transform:rotate(-2deg);white-space:nowrap}
+.ntfun .nf-f{background:var(--y);transform:rotate(-.6deg);font-family:Kalam,cursive;font-weight:700;font-size:1.15rem}
+.ntfun .nf-x{background:var(--pk);transform:rotate(.6deg)}
+.ntfun .nf-e{background:var(--gr);transform:rotate(-.4deg)}
+.ntfun .nf-sw{display:none;font-size:1rem;margin:0 0 6px}
+.ntfun .nf-tw{overflow-x:auto;margin:0 0 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;scrollbar-width:thin;scrollbar-color:var(--ink) #EEF1FA;overscroll-behavior-x:contain}
+.ntfun .nf-tw table{border-collapse:collapse;width:100%;font-size:1.05rem}
+.ntfun .nf-tw table.nf-c3{min-width:480px}.ntfun .nf-tw table.nf-c4,.ntfun .nf-tw table.nf-c5{min-width:620px}
+.ntfun .nf-tw th{background:var(--ink);color:#fff;font:400 1.05rem Kalam,cursive;text-align:left;padding:8px 12px}
+.ntfun .nf-tw td{padding:8px 12px;border-top:1.5px solid #E3E7F3;vertical-align:top;line-height:1.4;color:var(--ink)}
+.ntfun .nf-tw tbody tr:nth-child(even) td{background:#F7F9FF}
+.ntfun .nf-tw td:first-child{font-family:Kalam,cursive;font-weight:700}
+.ntfun .nf-done{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#FFF4BF;border:2.5px solid var(--ink);border-radius:var(--sk2);box-shadow:6px 7px 0 var(--ink);padding:18px 20px;margin:8px 0 10px}
+.ntfun .nf-done>span{font-size:2.6rem;animation:ntwig 2.4s ease-in-out infinite}
+.ntfun .nf-done>div:nth-child(2){flex:1;min-width:200px}.ntfun .nf-done b{font:700 1.4rem Kalam,cursive}.ntfun .nf-done p{margin:2px 0 0}
+.ntfun .nf-db{display:flex;gap:10px;flex-wrap:wrap}
+.ntfun .nf~.nt-cta{display:none}
+@media(max-width:719px){.ntfun .nf-sec{padding:18px 14px 8px;font-size:1.1rem}.ntfun .nf-sw{display:block}.ntfun .nf-em{display:none}.ntfun .nt-mode button{font-size:1.02rem;padding:7px 12px 5px}.ntfun .nt-mode .nt-pdf{margin-left:0}.ntfun .nf-u li{padding-left:26px}}
+@media(prefers-reduced-motion:reduce){.ntfun .nf-done>span,.ntfun .nf-sec:hover .nf-em{animation:none}}
+@media print{.ntfun .nf-st{box-shadow:none;transform:none}}
+
 </style>
 <style>
 html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
@@ -3076,7 +3123,28 @@ function barsHTML(){
     return `<div class="bar-row"><span class="lbl"><span class="pno">P${p.no}</span> ${esc(p.name)}</span><span class="num" style="text-align:right">${r===null?"—":r+"%"}</span><div class="track"><div class="fill ${cls}" style="width:${r||0}%"></div></div></div>`}).join("")}</div>`;
 }
 /* ---------- Notes tab (slide notes) ---------- */
-const NT={p:"F1",c:-1,z:100,dl:false};
+const NT={p:"F1",c:-1,z:100,dl:false,m:"read"};let NTJ=null,NTJL=false;
+function ntLoad(){if(NTJ||NTJL)return;NTJL=true;fetch("/notes-foundation.json").then(r=>r.ok?r.json():Promise.reject()).then(j=>{NTJ=j;if(tab==="notes"&&NT.c>=0&&NT.m==="read")render()}).catch(()=>{NTJL=false;const b=document.getElementById("nfBody");if(b)b.innerHTML=`<p>Could not load the notes. Check your connection, or switch to <button class="btn sm" data-ntm="slides">Slides</button>.</p>`})}
+const NFE=["🧠","✍️","🎯","📌","🔍","⚡","🧩","📝","🚀","💎","🔑","🌟","🧭","🎈"];
+const nfTxt=t=>esc(t).replace(/^([^:]{2,48}):\s/,"<b class=\"nf-k\">$1:</b> ");
+function nfBlock(b){const[k,v]=b;
+  if(k==="p")return `<p class="nf-p">${esc(v)}</p>`;
+  if(k==="u")return `<ul class="nf-u">${v.map(x=>`<li>${nfTxt(x)}</li>`).join("")}</ul>`;
+  if(k==="f")return `<div class="nf-st nf-f"><span class="nf-lb">🧮 Formula · learn it</span>${v.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`;
+  if(k==="x")return `<div class="nf-st nf-x"><span class="nf-lb">⚠️ Exam trap</span><div>${esc(v)}</div></div>`;
+  if(k==="e")return `<div class="nf-st nf-e"><span class="nf-lb">💡 Example</span><div>${esc(v)}</div></div>`;
+  if(k==="t"){const[h,...rows]=v;return `<p class="nf-sw">👉 Swipe the table sideways if it is cut off</p><div class="nf-tw"><table class="nf-c${h.length}"><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(rw=>`<tr>${rw.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+  return ""}
+function nfChapter(p,i){if(!NTJ){ntLoad();return `<div id="nfBody" class="nf-load">✏️ Opening your notes…</div>`}
+  const secs=(NTJ[p]||[])[i];if(!secs)return `<div class="nf-load">Notes for this chapter are on the slides. <button class="btn sm" data-ntm="slides">Open slides</button></div>`;
+  let nf=0,nx=0,ne=0;secs.forEach(s=>s.b.forEach(b=>{if(b[0]==="f")nf++;if(b[0]==="x")nx++;if(b[0]==="e")ne++}));
+  const bits=[nf?`<mark class="y">${nf} formula box${nf>1?"es":""}</mark>`:"",nx?`<mark class="pk">${nx} exam trap${nx>1?"s":""}</mark>`:"",ne?`<mark class="gr">${ne} example${ne>1?"s":""}</mark>`:""].filter(Boolean);
+  const tip=`<div class="nt-tip"><span class="nt-e" aria-hidden="true">👉</span><span>Short on time? This chapter has <b>${secs.length} parts</b>${bits.length?" with "+(bits.length>1?bits.slice(0,-1).join(", ")+" and "+bits[bits.length-1]:bits[0]):""}. Read the coloured sticky notes first: that is where the marks hide.</span></div>`;
+  const toc=`<nav class="nf-toc" aria-label="Parts of this chapter">${secs.map((s,k)=>`<a href="#nf${k}" data-nfj="${k}">${NFE[k%NFE.length]} ${esc(s.h)}</a>`).join("")}</nav>`;
+  return tip+toc+secs.map((s,k)=>`<section class="nf-sec" id="nf${k}"><div class="nf-h"><span class="nf-n">${k+1}</span><h3>${esc(s.h)}</h3><span class="nf-em" aria-hidden="true">${NFE[k%NFE.length]}</span></div>${s.b.map(nfBlock).join("")}</section>`).join("")+
+  `<div class="nf-done"><span aria-hidden="true">🎉</span><div><b>Chapter done! High five.</b><p>Now lock it in: try 10 quick MCQs, or flip through the slides once for a fast recap.</p></div><div class="nf-db"><button class="btn primary" data-tab="practice">Practise MCQs</button><button class="btn" data-ntm="slides">See slides</button></div></div>`}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-nfj]");if(!a)return;e.preventDefault();const t=document.getElementById("nf"+a.dataset.nfj);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ntm]");if(!b)return;NT.m=b.dataset.ntm;document.documentElement.classList.remove("nt-lock");render();const h=document.querySelector(".nt-mode");if(h)h.scrollIntoView({block:"start"})});
 const NTN={F1:[8,8,6,7,8,7,8,7,7,8,9],F2:[7,14,10,10,8,8,9],F3:[7,6,5,8,6,6,7,7,6,5,5,6,6,8,7,7,7,7],F4:[7,10,8,7,7,7,7,7,7,6]};
 const ntDir=(p,i)=>`/notes/f/${p}-${String(i+1).padStart(2,"0")}`;
 const ntZoom=()=>{const v=document.getElementById("ntView");if(v)v.style.setProperty("--ntz",NT.z/100);const l=document.getElementById("ntZl");if(l)l.textContent=NT.z+"%"};
@@ -3129,13 +3197,14 @@ function ntBody(){
   const tip=`<div class="nt-tip"><span class="nt-e" aria-hidden="true">${NTE[NT.p]||"📘"}</span><span><b>${esc(P.name)}</b> has <mark>${CN.length} chapters</mark> and ${tot} slides. Tap any chapter card to start reading. One chapter a day and you are done in ${CN.length} days!</span></div>`;
   if(NT.c<0||NT.c>=CN.length)return head+tip+`<div class="nt-grid nt-gi">${CN.map((n,i)=>`<button class="nt-ch nt-cv" data-ntc="${i}"><img src="${ntDir(NT.p,i)}/t.jpg" alt="" loading="lazy" width="360" height="450"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><span class="nt-nm">${esc(chName(NT.p,i))}</span><span class="nt-mt">${n} slides · Open notes →</span></button>`).join("")}</div>`;
   const i=NT.c,n=CN[i],dir=ntDir(NT.p,i),cn=esc(chName(NT.p,i));
-  setTimeout(ntInit,0);
+  if(NT.m!=="read")setTimeout(ntInit,0);
+  const mode=`<div class="nt-mode" role="tablist" aria-label="How to read"><button role="tab" aria-selected="${NT.m==="read"}" class="${NT.m==="read"?"on":""}" data-ntm="read">📝 Read notes</button><button role="tab" aria-selected="${NT.m!=="read"}" class="${NT.m!=="read"?"on":""}" data-ntm="slides">🖼️ Slides (${n})</button><button class="nt-pdf" data-ntd="1">⬇ PDF</button></div>`;
   return head+`<div class="nt-top"><button class="btn sm" data-ntc="-1">← All chapters</button><span class="muted">Paper ${P.no} · ${esc(P.name)}</span></div>
-  <div class="nt-hero"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><div><h2>${cn}</h2><p class="muted">${n} slides</p></div></div>
-  <div class="nt-stage" id="ntStage"><div class="nt-tools"><span class="nt-ct"><b id="ntN">1</b> / ${n}<small>Swipe or use the arrows</small></span><span class="nt-tb"><button class="btn sm" data-ntf="1" id="ntF">⛶ Full screen</button><button class="btn primary sm" data-ntd="1">⬇ PDF</button></span></div>
+  <div class="nt-hero"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><div><h2>${cn}</h2><p class="muted">Paper ${P.no} · ${esc(P.name)}</p></div></div>
+  ${mode}${NT.m==="read"?`<div class="nf">${nfChapter(NT.p,i)}</div>`:`<div class="nt-stage" id="ntStage"><div class="nt-tools"><span class="nt-ct"><b id="ntN">1</b> / ${n}<small>Swipe or use the arrows</small></span><span class="nt-tb"><button class="btn sm" data-ntf="1" id="ntF">⛶ Full screen</button><button class="btn primary sm" data-ntd="1">⬇ PDF</button></span></div>
   <div class="nt-wrap"><button class="nt-ar nt-al" data-nts="-1" aria-label="Previous slide">‹</button><button class="nt-ar nt-arr" data-nts="1" aria-label="Next slide">›</button>
   <div class="nt-view" id="ntView" tabindex="0">${Array.from({length:n},(_,k)=>{const f=`${dir}/${String(k+1).padStart(2,"0")}.jpg`;return `<figure class="nt-sl"><img src="${f}" alt="${cn}, slide ${k+1} of ${n}" ${k>1?'loading="lazy"':''} width="1080" height="1350"><figcaption><span>Slide ${k+1} / ${n}</span><a href="${f}" download="CA PrepX - Ch ${i+1} slide ${k+1}.jpg">Save image</a></figcaption></figure>`}).join("")}</div></div>
-  <div class="nt-dots" id="ntDots">${Array.from({length:n},(_,k)=>`<button data-ntg="${k}" aria-label="Slide ${k+1}"${k?"":' class="on"'}></button>`).join("")}</div></div>
+  <div class="nt-dots" id="ntDots">${Array.from({length:n},(_,k)=>`<button data-ntg="${k}" aria-label="Slide ${k+1}"${k?"":' class="on"'}></button>`).join("")}</div></div>`}
   <div class="nt-nav">${i>0?`<button class="btn" data-ntc="${i-1}">← ${esc(chName(NT.p,i-1))}</button>`:"<span></span>"}${i<CN.length-1?`<button class="btn primary" data-ntc="${i+1}">${esc(chName(NT.p,i+1))} →</button>`:"<span></span>"}</div>
   <div class="card nt-cta"><div><b>Done revising?</b><p class="muted">Test this chapter with 10-minute MCQs.</p></div><button class="btn primary" data-tab="practice">Practise MCQs</button></div>`}
 const VIEWS={
