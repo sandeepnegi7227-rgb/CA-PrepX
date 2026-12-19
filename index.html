@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.caprepx.com/logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Young+Serif&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
 <style id="lpcss">
 #lp{--serif:"Young Serif",Georgia,serif;--sans:"Outfit",system-ui,sans-serif;--gold:#F2B10C;--gold2:#E9A300}
 #lp[data-m=light]{--bg:#FFFDF9;--bgr:255,253,249;--band:#FBF5E8;--s1:#FFFFFF;--s2:#F6F1E7;--ink:#1F2430;--mu:#5A6170;--ln:#EAE2D2;--goldt:#B77900;--good:#1E8E5A;--bad:#D64545;--sh:0 18px 50px rgba(60,45,10,.12);--sh2:0 8px 24px rgba(60,45,10,.10)}
@@ -509,6 +509,87 @@ body:not(.lp-on):not(.au-on) #bnav{flex-direction:row !important;left:0 !importa
 .nt-stage.full .nt-dots button{background:#3A3A40}.nt-stage.full .nt-dots button.on{background:#F2B10C}
 html.nt-lock,html.nt-lock body{overflow:hidden}
 @media(max-width:719px){.nt-stage{--nth:calc(100dvh - 300px)}.nt-ar{width:38px;height:38px;font-size:1.4rem;opacity:.9}.nt-ct small{display:none}.nt-stage.full{padding:8px 6px}}
+/* ---------- Notes: notebook look, same as the analysis pages ---------- */
+.ntfun{--ink:#1B2A5C;--paper:#FFFDF6;--rule:#E6EBF8;--y:#FFE27A;--pk:#FFD0E1;--gr:#CDF3D7;--bl:#D3E5FF;--sk:255px 18px 225px 18px/18px 225px 18px 255px;--sk2:22px 8px 26px 8px/8px 24px 8px 22px;--hi:var(--y);
+  font-family:"Patrick Hand",Outfit,system-ui,sans-serif;font-size:1.12rem;line-height:1.5;color:var(--ink);background:var(--paper) repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);
+  border:2.5px solid var(--ink);border-radius:22px;padding:18px 20px 26px;box-shadow:6px 7px 0 rgba(27,42,92,.14)}
+.ntfun.ntc-2{--hi:var(--pk)}.ntfun.ntc-3{--hi:var(--gr)}.ntfun.ntc-4{--hi:var(--bl)}
+.ntfun h2,.ntfun h3,.ntfun .nt-no,.ntfun .nt-pill,.ntfun .nt-pick,.ntfun .nt-subs button span,.ntfun .btn,.ntfun .nt-ct,.ntfun .nt-tip mark,.ntfun .nt-cta b{font-family:Kalam,"Patrick Hand",cursive!important}
+.ntfun h2,.ntfun h3{color:var(--ink);font-weight:700;letter-spacing:.2px}
+.ntfun p,.ntfun .muted{color:#46527A!important}
+.ntfun button,.ntfun select{font-family:inherit}
+
+/* subject picker: big, on top, stays in view */
+.ntfun .nt-bar{background:rgba(255,253,246,.97);border:0;border-bottom:2.5px dashed var(--ink);border-radius:0;box-shadow:none;margin:-18px -20px 20px;padding:14px 20px 16px;border-top-left-radius:20px;border-top-right-radius:20px}
+@media(min-width:720px){.ntfun .nt-bar.stk{position:sticky;top:0;z-index:6;backdrop-filter:blur(6px)}}
+.ntfun .nt-pick{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;font-size:1.3rem;font-weight:700;margin-bottom:12px}
+.ntfun .nt-jl{display:flex;align-items:center;gap:8px;font:400 1.05rem "Patrick Hand",sans-serif;color:#46527A}
+.ntfun .nt-jl select{border:2.5px solid var(--ink);border-radius:12px 4px 12px 4px;background:#fff;color:var(--ink);font:400 1.05rem "Patrick Hand",sans-serif;padding:6px 10px;max-width:min(320px,62vw);cursor:pointer}
+.ntfun .nt-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ntfun .nt-subs button{display:flex;align-items:center;gap:10px;text-align:left;border:2.5px solid var(--ink);border-radius:var(--sk);background:#fff;color:var(--ink);padding:12px 14px 10px;font-size:1.25rem;line-height:1.15;cursor:pointer;box-shadow:3px 3px 0 rgba(27,42,92,.25);transition:transform .14s,box-shadow .14s,background .14s}
+.ntfun .nt-subs button i{font-style:normal;font-size:1.9rem;line-height:1;flex:none}
+.ntfun .nt-subs button span{font-weight:700;font-size:1.22rem}
+.ntfun .nt-subs button small{display:block;font:400 .9rem "Patrick Hand",sans-serif;letter-spacing:.02em;text-transform:none;color:#6C769A;margin-bottom:2px}
+.ntfun .nt-subs button:hover{transform:translate(-1px,-2px) rotate(-.6deg);box-shadow:5px 5px 0 var(--ink)}
+.ntfun .nt-subs button:nth-child(1){--c:var(--y)}.ntfun .nt-subs button:nth-child(2){--c:var(--pk)}.ntfun .nt-subs button:nth-child(3){--c:var(--gr)}.ntfun .nt-subs button:nth-child(4){--c:var(--bl)}
+.ntfun .nt-subs button.on{background:var(--c);box-shadow:5px 5px 0 var(--ink);transform:translate(-2px,-2px) rotate(-1.2deg);border-color:var(--ink);color:var(--ink)}
+.ntfun .nt-subs button:nth-child(even).on{transform:translate(-2px,-2px) rotate(1.2deg)}
+.ntfun .nt-subs button.on small{color:var(--ink)}
+.ntfun .nt-subs button.on i{animation:ntwig 2.4s ease-in-out infinite}
+
+/* heading */
+.ntfun .nt-fh{text-align:center;max-width:720px;margin:6px auto 22px}
+.ntfun .nt-pill{display:inline-block;background:var(--ink);color:#fff;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px 3px;border-radius:var(--sk);transform:rotate(-1.5deg)}
+.ntfun .nt-fh h2{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:12px auto 8px;width:fit-content;background:linear-gradient(transparent 62%,var(--hi) 62% 92%,transparent 92%);padding:0 6px}
+.ntfun .nt-fh p{font-size:1.15rem;margin:0}
+
+/* tip */
+.ntfun .nt-tip{margin:0 0 22px;background:#fff;border:2.5px dashed var(--ink);border-radius:var(--sk2);padding:14px 18px;display:flex;gap:12px;align-items:flex-start;font-size:1.2rem;line-height:1.4}
+.ntfun .nt-tip .nt-e{font-size:2rem;line-height:1;flex:none;animation:ntwig 2.4s ease-in-out infinite}
+.ntfun .nt-tip b{background:linear-gradient(transparent 58%,var(--hi) 58% 94%,transparent 94%)}
+.ntfun .nt-tip mark{background:var(--y);color:var(--ink);padding:0 5px;border-radius:6px;font-weight:700}
+@keyframes ntwig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+
+/* chapter cards = taped notebook pages */
+.ntfun .nt-gi{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px 18px}
+.ntfun .nt-ch{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:var(--sk2);box-shadow:4px 5px 0 rgba(27,42,92,.85);color:var(--ink);font-family:"Patrick Hand",sans-serif;padding:16px 12px 12px;transition:transform .15s,box-shadow .15s}
+.ntfun .nt-ch:nth-child(odd){transform:rotate(-.8deg)}.ntfun .nt-ch:nth-child(even){transform:rotate(.8deg)}
+.ntfun .nt-ch::before{content:"";position:absolute;left:50%;top:-11px;width:78px;height:20px;margin-left:-39px;background:var(--hi);opacity:.9;transform:rotate(-3deg);border-left:2px dashed rgba(255,255,255,.8);border-right:2px dashed rgba(255,255,255,.8);z-index:1}
+.ntfun .nt-ch:hover{transform:rotate(0) scale(1.03);box-shadow:6px 7px 0 var(--ink);border-color:var(--ink)}
+.ntfun .nt-cv img{border:2px solid var(--ink);border-radius:10px;background:var(--paper)}
+.ntfun .nt-no{display:inline-block;width:fit-content;background:var(--hi);border:2px solid var(--ink);border-radius:var(--sk);padding:2px 10px 0;font-size:1.15rem;font-weight:700;color:var(--ink);transform:rotate(-3deg)}
+.ntfun .nt-nm{font-weight:400;font-size:1.18rem;line-height:1.2}
+.ntfun .nt-mt{font-size:1rem;color:#6C769A}
+
+/* inside a chapter */
+.ntfun .btn{border:2.5px solid var(--ink)!important;border-radius:var(--sk)!important;background:#fff!important;color:var(--ink)!important;box-shadow:3px 3px 0 var(--ink)!important;font-size:1.05rem;padding:6px 14px 4px;transition:transform .12s,box-shadow .12s}
+.ntfun .btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)!important;filter:none}
+.ntfun .btn.primary{background:var(--y)!important}
+.ntfun .nt-hero{background:#FFF4BF;border:2.5px solid var(--ink);border-radius:var(--sk2);box-shadow:6px 7px 0 var(--ink);position:relative;padding:22px 22px 18px;margin:18px 0 22px}
+.ntfun.ntc-2 .nt-hero{background:#FFE6EF}.ntfun.ntc-3 .nt-hero{background:#E3F8E8}.ntfun.ntc-4 .nt-hero{background:#E6F0FF}
+.ntfun .nt-hero::before{content:"";position:absolute;left:50%;top:-14px;width:120px;height:26px;margin-left:-60px;background:rgba(255,160,190,.75);transform:rotate(-2deg);border-left:2px dashed rgba(255,255,255,.7);border-right:2px dashed rgba(255,255,255,.7)}
+.ntfun .nt-hero .nt-no{font-size:2.2rem;padding:4px 14px 0;background:#fff}
+.ntfun .nt-hero h2{font-size:clamp(1.5rem,4.4vw,2.2rem)}
+.ntfun .nt-stage .nt-tools{background:#fff;border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 rgba(27,42,92,.2)}
+.ntfun .nt-ct{color:var(--ink)}.ntfun .nt-ct b{font-size:1.5rem}.ntfun .nt-ct small{font-family:"Patrick Hand",sans-serif;font-size:.95rem;color:#6C769A}
+.ntfun .nt-stage .nt-sl img{border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 rgba(27,42,92,.18)}
+.ntfun .nt-sl figcaption{font-size:1rem;color:#46527A}.ntfun .nt-sl figcaption a{color:var(--ink);text-decoration:underline wavy var(--hi)}
+.ntfun .nt-ar{background:#fff;border:2.5px solid var(--ink);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.ntfun .nt-ar:hover{background:var(--y);color:var(--ink)}
+.ntfun .nt-dots button{background:#fff;border:1.5px solid var(--ink);width:11px;height:11px}
+.ntfun .nt-dots button.on{background:var(--ink);width:26px}
+.ntfun .nt-stage.full .nt-ct,.ntfun .nt-stage.full .nt-ct small{color:#fff}.ntfun .nt-stage.full .nt-tools{background:transparent;border:0;box-shadow:none}
+.ntfun .nt-stage.full .nt-sl img{border-color:#2B2B30;box-shadow:none}.ntfun .nt-stage.full .nt-dots button{border-color:#888}.ntfun .nt-stage.full .nt-dots button.on{background:#F2B10C}
+.ntfun .nt-cta{background:#fff;border:2.5px dashed var(--ink);border-radius:var(--sk2);box-shadow:none}
+.ntfun .nt-cta b{font-size:1.3rem}
+@media(max-width:719px){.ntfun{padding:14px 12px 20px;border-radius:18px;font-size:1.08rem}
+  .ntfun .nt-bar{margin:-14px -12px 16px;padding:12px 12px 14px;border-top-left-radius:16px;border-top-right-radius:16px}
+  .ntfun .nt-subs{grid-template-columns:repeat(2,1fr);gap:10px}
+  .ntfun .nt-subs button{padding:9px 10px 7px;gap:8px}.ntfun .nt-subs button i{font-size:1.5rem}.ntfun .nt-subs button span{font-size:1.06rem}.ntfun .nt-subs button small{font-size:.82rem}
+  .ntfun .nt-pick{font-size:1.15rem;margin-bottom:10px}.ntfun .nt-jl{width:100%;white-space:nowrap}.ntfun .nt-jl select{flex:1 1 0;width:auto;min-width:0;max-width:none}
+  .ntfun .nt-gi{grid-template-columns:repeat(2,1fr);gap:18px 12px}.ntfun .nt-nm{font-size:1.05rem}
+  .ntfun .nt-tip{font-size:1.08rem;padding:12px 14px}.ntfun .nt-hero{box-shadow:4px 5px 0 var(--ink)}}
+@media(prefers-reduced-motion:reduce){.ntfun .nt-tip .nt-e,.ntfun .nt-subs button.on i{animation:none}}
 </style>
 <style>
 html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
@@ -3038,13 +3119,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ntp],[data
   if(b.dataset.ntd){ntPdf(NT.p,NT.c,b);return}
   if(b.dataset.ntp){NT.p=b.dataset.ntp;NT.c=-1}else{NT.c=+b.dataset.ntc}render();window.scrollTo({top:0})});
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="ntC"){NT.c=+e.target.value;render();window.scrollTo({top:0})}});
-const VIEWS={
-notes(){
+const NTE={F1:"📒",F2:"⚖️",F3:"🧮",F4:"📈"};
+function ntBody(){
   const ps=LEVELS.foundation.papers;if(!NTN[NT.p])NT.p=ps[0].id;const P=ps.find(p=>p.id===NT.p),CN=NTN[NT.p];
-  const head=`<div class="hm-fh" style="margin-top:10px"><span class="hm-lab">Notes</span><h2>Chapter notes, ready to revise</h2><p class="muted">Revision notes for every chapter of CA Foundation, slide by slide. Pick a subject, then a chapter. Swipe through the slides, go full screen to read, or download the chapter as a PDF.</p></div>
-  <div class="nt-bar"><div class="nt-subs" role="tablist" aria-label="Subject">${ps.map(p=>`<button role="tab" aria-selected="${p.id===NT.p}" class="${p.id===NT.p?"on":""}" data-ntp="${p.id}"><small>Paper ${p.no}</small>${esc(p.name)}</button>`).join("")}</div>
-  <div class="nt-fl nt-fl1"><label>Chapter<select id="ntC"><option value="-1">All chapters</option>${CN.map((_,i)=>`<option value="${i}"${i===NT.c?" selected":""}>${i+1}. ${esc(chName(NT.p,i))}</option>`).join("")}</select></label></div></div>`;
-  if(NT.c<0||NT.c>=CN.length)return head+`<div class="nt-grid nt-gi">${CN.map((n,i)=>`<button class="nt-ch nt-cv" data-ntc="${i}"><img src="${ntDir(NT.p,i)}/t.jpg" alt="" loading="lazy" width="360" height="450"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><span class="nt-nm">${esc(chName(NT.p,i))}</span><span class="nt-mt">${n} slides · Open notes →</span></button>`).join("")}</div>`;
+  const tot=CN.reduce((a,b)=>a+b,0);
+  const head=`<div class="nt-bar${NT.c<0?" stk":""}"><div class="nt-pick"><span>👇 Pick your subject</span><label class="nt-jl">Jump to<select id="ntC" aria-label="Chapter"><option value="-1">All chapters</option>${CN.map((_,i)=>`<option value="${i}"${i===NT.c?" selected":""}>${i+1}. ${esc(chName(NT.p,i))}</option>`).join("")}</select></label></div>
+  <div class="nt-subs" role="tablist" aria-label="Subject">${ps.map(p=>`<button role="tab" aria-selected="${p.id===NT.p}" class="${p.id===NT.p?"on":""}" data-ntp="${p.id}"><i aria-hidden="true">${NTE[p.id]||"📘"}</i><span><small>Paper ${p.no} · ${(NTN[p.id]||[]).length} ch</small>${esc(p.name)}</span></button>`).join("")}</div></div>
+  ${NT.c<0?`<div class="nt-fh"><span class="nt-pill">Free notes</span><h2>Chapter notes, ready to revise</h2><p>Revision notes for every chapter of CA Foundation, slide by slide. Pick a subject, then a chapter. Swipe through the slides, go full screen to read, or grab the chapter as a PDF.</p></div>`:""}`;
+  const tip=`<div class="nt-tip"><span class="nt-e" aria-hidden="true">${NTE[NT.p]||"📘"}</span><span><b>${esc(P.name)}</b> has <mark>${CN.length} chapters</mark> and ${tot} slides. Tap any chapter card to start reading. One chapter a day and you are done in ${CN.length} days!</span></div>`;
+  if(NT.c<0||NT.c>=CN.length)return head+tip+`<div class="nt-grid nt-gi">${CN.map((n,i)=>`<button class="nt-ch nt-cv" data-ntc="${i}"><img src="${ntDir(NT.p,i)}/t.jpg" alt="" loading="lazy" width="360" height="450"><span class="nt-no">${String(i+1).padStart(2,"0")}</span><span class="nt-nm">${esc(chName(NT.p,i))}</span><span class="nt-mt">${n} slides · Open notes →</span></button>`).join("")}</div>`;
   const i=NT.c,n=CN[i],dir=ntDir(NT.p,i),cn=esc(chName(NT.p,i));
   setTimeout(ntInit,0);
   return head+`<div class="nt-top"><button class="btn sm" data-ntc="-1">← All chapters</button><span class="muted">Paper ${P.no} · ${esc(P.name)}</span></div>
@@ -3054,7 +3137,9 @@ notes(){
   <div class="nt-view" id="ntView" tabindex="0">${Array.from({length:n},(_,k)=>{const f=`${dir}/${String(k+1).padStart(2,"0")}.jpg`;return `<figure class="nt-sl"><img src="${f}" alt="${cn}, slide ${k+1} of ${n}" ${k>1?'loading="lazy"':''} width="1080" height="1350"><figcaption><span>Slide ${k+1} / ${n}</span><a href="${f}" download="CA PrepX - Ch ${i+1} slide ${k+1}.jpg">Save image</a></figcaption></figure>`}).join("")}</div></div>
   <div class="nt-dots" id="ntDots">${Array.from({length:n},(_,k)=>`<button data-ntg="${k}" aria-label="Slide ${k+1}"${k?"":' class="on"'}></button>`).join("")}</div></div>
   <div class="nt-nav">${i>0?`<button class="btn" data-ntc="${i-1}">← ${esc(chName(NT.p,i-1))}</button>`:"<span></span>"}${i<CN.length-1?`<button class="btn primary" data-ntc="${i+1}">${esc(chName(NT.p,i+1))} →</button>`:"<span></span>"}</div>
-  <div class="card nt-cta"><div><b>Done revising?</b><p class="muted">Test this chapter with 10-minute MCQs.</p></div><button class="btn primary" data-tab="practice">Practise MCQs</button></div>`},
+  <div class="card nt-cta"><div><b>Done revising?</b><p class="muted">Test this chapter with 10-minute MCQs.</p></div><button class="btn primary" data-tab="practice">Practise MCQs</button></div>`}
+const VIEWS={
+notes(){return `<div class="ntfun ntc-${["F1","F2","F3","F4"].indexOf(NT.p)+1}">${ntBody()}</div>`},
 analysis(){  const A={foundation:["/analysis","CA Foundation","all four papers"],inter:["/analysis-inter","CA Intermediate","all six papers"],final:["/analysis-final","CA Final","Papers 1 to 5"]}[S.level];
   if(!A)return `<div class="card"><h2>Paper analysis</h2><p class="muted" style="margin-top:6px">Analysis for CA Final is not ready yet.</p></div>`;
   return `<div class="hm-fh" style="margin-top:10px"><span class="hm-lab">Paper-wise analysis</span><h2>See which chapters carry the marks</h2><p class="muted">Chapter-wise analysis of ${A[2]} for ${A[1]}, counted from ICAI's own papers.</p></div>
