@@ -2960,6 +2960,8 @@ function normPhone(raw){let ph=String(raw||"").replace(/[^0-9+]/g,"");if(/^[6-9]
 /* Public contact details. Leave a value empty to hide that line. WhatsApp number with country code, e.g. "+91 …". */
 const CONTACT={phone:"+91 74286 10314",email:"sandeepnegi7227@gmail.com"};
 const cnRows=()=>{const l=[];if(CONTACT.phone)l.push(`<a href="https://wa.me/${esc(CONTACT.phone.replace(/[^0-9]/g,""))}" target="_blank" rel="noopener">WhatsApp: ${esc(CONTACT.phone)}</a>`);if(CONTACT.email)l.push(`<a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`);return l.length?`<div class="cn-rows">${l.join("")}</div>`:""};
+const connCard=()=>`<div class="card ab-cn" id="connect"><div><div class="eyebrow">Connect with us</div><h2>CA Sandeep Negi</h2><p class="muted">Got a doubt or an idea? Message us on WhatsApp, email or Instagram.</p>${cnRows()}</div>
+    <a class="btn primary" href="https://www.instagram.com/caprepx_/" target="_blank" rel="noopener" aria-label="CA PrepX on Instagram, @caprepx_"><svg class="cn-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.800" cy="7.200" r=".6" fill="currentColor"/></svg><span>@caprepx_</span></a></div>`;
 const WA_LINK="https://chat.whatsapp.com/E73YwMNBli095vVFdaYVaq";
 const CHAT_IC=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="4"/><path d="M8 17v4l5-4"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>`;
 function waCard(){
@@ -3108,7 +3110,7 @@ function render0(){renderChrome();const m=document.getElementById("main");
   }
   if(!VIEWS[tab]||!fits(tab))go("home");
   const back=tab==="about"&&sb&&!(session&&!isGuest())?`<div><button class="btn ghost sm" data-tab="home">${ico("back",16)} Back</button></div>`:"";
-  m.innerHTML=`<section class="view">${back}${VIEWS[tab]()}</section>`;if(tab==="practice"&&prMode!=="mock")paintMcq();if(tab==="resources"&&resMode==="videos")paintVids();if(tab==="home")paintSearch()}
+  m.innerHTML=`<section class="view">${back}${VIEWS[tab]()}${tab==="about"?"":connCard()}</section>`;if(tab==="practice"&&prMode!=="mock")paintMcq();if(tab==="resources"&&resMode==="videos")paintVids();if(tab==="home")paintSearch()}
 
 function heroCard(){
   const hr=new Date().getHours();const greet=hr<5?"Late-night grind":hr<12?"Morning":hr<17?"Hey":"Evening grind";
@@ -3533,6 +3535,7 @@ about(){
   const steps=[["brief","Protiviti Middle East","Management consulting · Dubai"],["brief","EY India","Business consulting"],["school","Keshav Mahavidyalaya","University of Delhi"],["school","Bal Bharati Public School","Rohini, Delhi"]];
   return `<div class="ab-hero"><div class="eyebrow">About CA PrepX</div><h1>CA prep, but make it a team sport.</h1>
     <p class="muted">Smart tools, clear plans and a community that pushes each other forward, so no CA aspirant has to grind alone.</p></div>
+  ${connCard()}
   <div class="ab-two">
     <div class="card ab-mv">${ico("target",22)}<h2>Our mission</h2><p>Give every CA student real structure: a study plan that fits their timeline, every ICAI RTP and MTP in one place, and practice that shows exactly where they're losing marks.</p></div>
     <div class="card ab-mv">${ico("eye",22)}<h2>Our vision</h2><p>A world where your CA result depends on your effort, not on your postcode. Built in Delhi, open to every aspirant in India.</p></div>
@@ -3558,8 +3561,6 @@ about(){
     <p class="ab-bio">His job? Making sure CA prep never feels like reading a textbook at 2 am. If it's boring, it's not done yet. 🔥</p>
     <div class="ab-tags"><span>💡 Idea machine</span><span>😎 Chief vibe officer</span><span>🤝 Founder's bestie</span><span>🎉 Masti-khor certified</span></div>
   </div>
-  <div class="card ab-cn"><div><div class="eyebrow">Connect with us</div><h2>CA Sandeep Negi</h2><p class="muted">Got a doubt or an idea? Message us on WhatsApp, email or Instagram.</p>${cnRows()}</div>
-    <a class="btn primary" href="https://www.instagram.com/caprepx_/" target="_blank" rel="noopener" aria-label="CA PrepX on Instagram, @caprepx_"><svg class="cn-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.800" cy="7.200" r=".6" fill="currentColor"/></svg><span>@caprepx_</span></a></div>
   <section class="ab-comm">
     <div class="eyebrow" style="color:var(--hero-muted)">Grow together</div>
     <h2>Padhai akele, growth saath mein.</h2>
